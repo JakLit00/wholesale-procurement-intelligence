@@ -1,18 +1,20 @@
-import hashlib
-import json
 import re
-from datetime import UTC, date, datetime
+from datetime import date, datetime
 
 import pandas as pd
-import requests
 from bs4 import BeautifulSoup
+
+from wholesale_procurement.extraction.common import (
+    MAX_HTML_BYTES,
+    REQUEST_TIMEOUT,
+    USER_AGENT,
+    calculate_records_hash,
+    fetch_source_html,
+)
 
 MARKET_CODE = "zjazdowa"
 SOURCE_URL = "https://www.zjazdowa.com.pl/pl/serwis-cenowy/"
 
-USER_AGENT = "WholesaleProcurementPortfolio/0.1"
-REQUEST_TIMEOUT = (5, 30)
-MAX_HTML_BYTES = 2 * 1024 * 1024
 
 EXPECTED_HEADERS = [
     "Nazwa",
@@ -38,40 +40,13 @@ RAW_COLUMNS = (
 )
 
 def fetch_html() -> tuple[bytes, datetime]:
-    with requests.get(
-        SOURCE_URL,
-        headers={"User-Agent": USER_AGENT},
+    return fetch_source_html(
+        source_url=SOURCE_URL,
+        source_name="Zjazdowa",
+        user_agent=USER_AGENT,
         timeout=REQUEST_TIMEOUT,
-        stream=True,
-        allow_redirects=False,
-    ) as response:
-        response.raise_for_status()
-
-        if response.status_code != 200:
-            raise ValueError(
-                f"Unexpected Zjazdowa HTTP status: {response.status_code}"
-            )
-
-        content_type = response.headers.get("Content-Type", "")
-        media_type = content_type.split(";", 1)[0].strip().lower()
-
-        if media_type != "text/html":
-            raise ValueError(
-                f"Unexpected Zjazdowa content type: {content_type}"
-            )
-
-        content = bytearray()
-
-        for chunk in response.iter_content(chunk_size=8192):
-            content.extend(chunk)
-
-            if len(content) > MAX_HTML_BYTES:
-                raise ValueError("Zjazdowa response exceeds the size limit.")
-
-        if not content:
-            raise ValueError("Empty Zjazdowa response.")
-
-        return bytes(content), datetime.now(UTC)
+        max_html_bytes=MAX_HTML_BYTES,
+    )
 
 def parse_publication_date(html: bytes) -> date:
     soup = BeautifulSoup(html, "html.parser")
@@ -167,20 +142,7 @@ def parse_product_rows(html: bytes) -> list[dict[str, str]]:
     return records
 
 def calculate_content_hash(records: list[dict[str, str]]) -> str:
-    sorted_records = sorted(
-        tuple(record[column] for column in RAW_COLUMNS)
-        for record in records
-    )
-
-    serialized_records = json.dumps(
-        sorted_records,
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
-
-    return hashlib.sha256(
-        serialized_records.encode("utf-8")
-    ).hexdigest()
+    return calculate_records_hash(records, RAW_COLUMNS)
 
 def build_extracted_dataframe(
     html: bytes,
