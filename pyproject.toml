@@ -7,7 +7,11 @@ name = "wholesale-procurement-intelligence"
 version = "0.1.0"
 description = "Data pipeline for wholesale market procurement intelligence in Poland."
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = [
+    "requests==2.34.2",
+    "beautifulsoup4==4.15.0",
+    "pandas==3.1.1",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -26,4 +30,4 @@ line-length = 100
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I", "B"]
+select = ["E4", "E7", "E9", "F", "I", "B", "W291", "W293"]
