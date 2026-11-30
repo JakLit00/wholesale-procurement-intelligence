@@ -12,6 +12,7 @@ dependencies = [
     "beautifulsoup4==4.15.0",
     "pandas==3.1.1",
     "selenium==4.54.0",
+    "great-expectations==1.25.0",
 ]
 
 [project.optional-dependencies]
