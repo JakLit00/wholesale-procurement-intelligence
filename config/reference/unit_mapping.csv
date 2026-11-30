@@ -1,0 +1,474 @@
+﻿market_code,category_raw,product_name_raw,origin_raw,packaging_raw,standard_unit,quantity_in_standard_unit,price_basis_quantity,price_basis,unit_mapping_status,unit_mapping_reason
+elizowka,Art. spożywcze,bazylia - zioła świeże,\N,szt,piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+elizowka,Art. spożywcze,boczek b/k,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,bystra woda (5l),\N,szt,l,5.0,5.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,"cisowianka gaz. (1,5l)",\N,szt,l,1.5,1.5,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,"cisowianka n/g. (1,5l)",\N,szt,l,1.5,1.5,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,cukier,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,daktyle,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,dorsz (filet mrożony),\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,dorsz wędzony,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,fasola Jaś duży,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,fasola Jaś karłowy,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,fasola drobna Aura,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,figi suszone,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,filet z kurczaka,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,flaki wołowe mrożone,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,groch łupany,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,halibut (tusza mrożona),\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,jaja klasa L (63g - 73g),\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,jaja klasa M,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,jaja klasa XL,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,karczek,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,kasza bulgur,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,kasza gryczana,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,kasza jaglana,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,kasza jęczmienna,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,kaszanka,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,kiełbasa zwyczajna,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,krewetki mrożone,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,kurczak,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,lawenda (zioła),\N,szt,piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+elizowka,Art. spożywcze,liść laurowy,\N,szt,piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+elizowka,Art. spożywcze,mak,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,makrela wędzona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,masło Extra,\N,200 g,kg,0.2,0.2,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,migdały,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,miruna ze skórą (filet),\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,mięta - zioła świeże,\N,szt,piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+elizowka,Art. spożywcze,"mleko 3,2%",\N,l,l,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,morela suszona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,morszczuk (tusza mrożona),\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,mąka pszenna,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,olej rzepakowy,\N,l,l,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,orzech włoski z łupiną,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,orzechy włoskie łuskane,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,pestki dyni bez łupiny,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,pestki dyni z łupiną,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,pistacje solone,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,polędwica sopocka,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,polędwiczki wieprzowe,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,płaty śledziowe solone,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,rodzynki,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,rozmaryn - zioła świeże,\N,szt,piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+elizowka,Art. spożywcze,schab bez kości,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,ser biały półtłusty,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,ser biały tłusty,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,ser żółty Edamski,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,siemię lniane,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,soczewica,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,szponder wołowy,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,szprot wędzony,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,szynka wieprzowa,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,słonecznik łuskany,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,udziec wołowy,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,śliwka suszona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Art. spożywcze,żeberka,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Grzyby,boczniak,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Grzyby,pieczarka,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,ananas,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,arbuz,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,awokado,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,awokado Hass,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,banany,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,borówka,\N,250g,kg,0.25,0.25,quoted_quantity,mapped,\N
+elizowka,Owoce,cytryny,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,grapefruity czerwone,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,gruszki Konferencja,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,imbir,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,jabłka Boscoop,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,jabłka Champion,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,jabłka Cortland,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,jabłka Gala,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,jabłka Ligol,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,jabłka Lobo,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,kiwi,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,limonka,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,mandarynki,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,mango,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,melon,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,pomarańcze,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,winogrona białe,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,winogrona czarne,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,śliwka Prezydent,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Owoce,śliwka Węgierska,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,bakłażan,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,batat,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,brokuł,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,burak czerwony,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,cebula,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,cebula cukrowa,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,cebula czerwona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,cebula szalotka,\N,200g,kg,0.2,0.2,quoted_quantity,mapped,\N
+elizowka,Warzywa,cukinia,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,czosnek,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,dynia,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,fasolka szparagowa żółta,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kalafior,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kalarepa,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kapusta,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kapusta czerwona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kapusta kiszona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kapusta pekińska,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kapusta włoska,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,koper,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,kukurydza,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,marchew,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,natka z pietruszki,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,ogórek długi kraj.,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,ogórek kiszony,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,ogórek krótki kraj.,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,papryka czerwona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,papryka ostra,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,pietruszka,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,pomidor,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,pomidor koktajlowy,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,pomidor malinowy,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,por,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,rucola,\N,100 g,kg,0.1,0.1,quoted_quantity,mapped,\N
+elizowka,Warzywa,rzepa biała,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,rzepa czarna,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,rzodkiewka,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,sałata lodowa,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,sałata masłowa,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,sałata mix,\N,100 g,kg,0.1,0.1,quoted_quantity,mapped,\N
+elizowka,Warzywa,sałata rzymska,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,seler,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,seler naciowy,\N,szt,piece,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,szczypior,\N,szt,piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+elizowka,Warzywa,włoszczyzna,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+elizowka,Warzywa,ziemniak,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,-,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Agrest,\N,250g,kg,0.25,0.25,quoted_quantity,mapped,\N
+targpiast,\N,Agrest czerwony,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Agrest czerwony,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Agrest zielony,\N,250g,kg,0.25,0.25,quoted_quantity,mapped,\N
+targpiast,\N,Ananasy,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Arbuz,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Awokado,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Bakłażan,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Banany,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Boczniaki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Borówka amerykańska,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Botwina,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Botwinka z burakiem,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Brokuły,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Brukselka,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Brzoskwinia,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Buraki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Bób,\N,"0,5kg",kg,0.5,0.5,quoted_quantity,mapped,\N
+targpiast,\N,Cebula,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Cebula czerwona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Chrzan,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Cukinia,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Cytryna,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Czereśnia,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Czereśnie,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Czosnek,\N,główka,head,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Dynia,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Dynia Hokkaido,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Fasola  szparagowa,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Fasola (drobna),\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Fasola jaś (średnia),\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Fasola jaś duża (polska),\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Fasola szparagowa (żółta),\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Grapefruity czerwone,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Groch niełuskany,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Groch łuskany,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Gruszki krajowe,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Grzyby Kurki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Grzyby podgrzybki,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Imbir,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Jabłka krajowe,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Jagoda,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Jagoda  kamczacka,\N,250g,kg,0.25,0.25,quoted_quantity,mapped,\N
+targpiast,\N,"Jajka M,L",\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Jajka S,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Jajka XL,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Jajka przepiórcze,\N,18 szt,piece,18.0,18.0,quoted_quantity,mapped,\N
+targpiast,\N,Jarmuż,\N,250g,kg,0.25,0.25,quoted_quantity,mapped,\N
+targpiast,\N,Jarmuż,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Jeżyna,\N,125g,kg,0.125,0.125,quoted_quantity,mapped,\N
+targpiast,\N,Jeżyna,\N,250g,kg,0.25,0.25,quoted_quantity,mapped,\N
+targpiast,\N,Jeżyna,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kalafiory,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kalarepa,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta  młoda,\N,główka,head,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta  szatkowana,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta biała,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta biała,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta czerwona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta kiszona,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta młoda,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta pekińska,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta szatkowana,\N,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+targpiast,\N,Kapusta włoska krajowa,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kiwi,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kiwi,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Koper do kiszenia,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Koperek,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kukurydza,\N,kolba,cob,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kukurydza,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Kurki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Lubczyk,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Mak,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Maliny,\N,125g,kg,0.125,0.125,quoted_quantity,mapped,\N
+targpiast,\N,Maliny,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Mandarynki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Marchew,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Marchew import,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Marchew młoda z nacią,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Melony zielony /żółty,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Migdały,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Morela,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Morela,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Morela suszona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Nać pietruszki,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Nektarynka,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Ogórki gruntowe,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Ogórki kiszone,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Ogórki szklarniowe,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Orzechy brazylijskie,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Orzechy laskowe niełuskane,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Orzechy nerkowca,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Orzechy włoskie niełuskane,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Orzechy włoskie łuskane,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Papryka biała rożek,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Papryka chili,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Papryka czerwona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Papryka zielona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Papryka żółta,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pestki dyni niełuskane,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pestki dyni łuskane,\N,5 kg.,kg,5.0,1,per_kg,manual_override,Historical price is assumed to be quoted per kg. Source price basis remains unconfirmed.
+targpiast,\N,Pestki dyni łuskane,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pieczarki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pietruszka,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pistacje,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Podgrzybek,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pomarańcze,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pomidor Lima,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pomidor Lima (szklarnia),\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pomidory,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pomidory lima,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Pomidory malinowe,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Por krajowy,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Porzeczka,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Porzeczka biała,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Porzeczka czarna,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Porzeczka czerwona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Rabarbar,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Rzodkiew biała import,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Rzodkiewka,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Sałata,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Sałata lodowa,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Seler,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szczaw,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szczypior,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szczypior z cebulką,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szparagi,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szparagi białe,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szparagi zielone,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szpinak,\N,250g,kg,0.25,0.25,quoted_quantity,mapped,\N
+targpiast,\N,Szpinak,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Szpinak baby,\N,100 gr.,kg,0.1,0.1,quoted_quantity,mapped,\N
+targpiast,\N,Słonecznik,\N,szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Słonecznik łuskany,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Truskawki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Winogrona białe,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Winogrona czerwone,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Wiśnia,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Włoszczyzna,\N,szt.,piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+targpiast,\N,Zestaw do kiszenia,\N,pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Ziemniak młody,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Ziemniaki,\N,kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Ziemniaki krajowe,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Śliwka,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+targpiast,\N,Żurawina suszona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Arbuzy bezpestkowe,import,1 kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Bakłażany,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Banany,import,18 kg,kg,18.0,18.0,quoted_quantity,mapped,\N
+wgro,\N,Boczniaki,kraj,200 g,kg,0.2,0.2,quoted_quantity,mapped,\N
+wgro,\N,Borówki amerykańskie,import,1 kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Borówki amerykańskie,import,125g,kg,0.125,0.125,quoted_quantity,mapped,\N
+wgro,\N,Brokuły,import,10 szt.,piece,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Brokuły,kraj,1 szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Brukselka,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Buraki czerwone,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Cebula biała obrana,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Cebula biała w łuskach,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Cebula czerwona w łuskach,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Cukinie,import,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Cytryny,import,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Czosnek,kraj,1 szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Dynia Hokkaido,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Dynia Patison,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Grapefruity,import,14 kg,kg,14.0,14.0,quoted_quantity,mapped,\N
+wgro,\N,Gruszka Konferencja,kraj,20 kg,kg,20.0,20.0,quoted_quantity,mapped,\N
+wgro,\N,Gruszka Lukasówka,kraj,20 kg,kg,20.0,20.0,quoted_quantity,mapped,\N
+wgro,\N,Gruszki,import,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Alwa,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Booskop,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Champion,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Cortland,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Golden Delicious,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Ligol,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Lobo,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Prince,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Red Cap,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Jabłka Rubin,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Kaki,import,14 szt.,piece,14.0,14.0,quoted_quantity,mapped,\N
+wgro,\N,Kalafior,import,6 szt.,piece,6.0,6.0,quoted_quantity,mapped,\N
+wgro,\N,Kalafior,kraj,6 szt.,piece,6.0,6.0,quoted_quantity,mapped,\N
+wgro,\N,Kalarepa,kraj,10 szt.,piece,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Kapusta biała,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Kapusta czerwona,kraj,1 szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Kapusta czerwona,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Kapusta kiszona,kraj,1 kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Kapusta kiszona,kraj,"2,5 kg",kg,2.5,2.5,quoted_quantity,mapped,\N
+wgro,\N,Kapusta kiszona,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Kapusta pekińska,kraj,1 szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Kiwi,import,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Kiwi,import,30 szt.,piece,30.0,30.0,quoted_quantity,mapped,\N
+wgro,\N,Koperek,kraj,1 pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Maliny,kraj,250 g,kg,0.25,0.25,quoted_quantity,mapped,\N
+wgro,\N,Mandarynki,import,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Marchew,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Nać pietruszki,kraj,10 pęczków,bunch,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Ogórki kiszone,kraj,"0,5 kg",kg,0.5,0.5,quoted_quantity,mapped,\N
+wgro,\N,Ogórki kiszone,kraj,"1,5 kg",kg,1.5,1.5,quoted_quantity,mapped,\N
+wgro,\N,Ogórki kiszone,kraj,3 kg,kg,3.0,3.0,quoted_quantity,mapped,\N
+wgro,\N,Ogórki szklarniowe,import,"4,5 kg",kg,4.5,4.5,quoted_quantity,mapped,\N
+wgro,\N,Ogórki szklarniowe,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Orzechy laskowe,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Orzechy laskowe łuskane,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Orzechy włoskie,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Orzechy włoskie Jacek,kraj,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Orzechy włoskie łuskane,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Papryka czerwona,import,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Papryka żółta,import,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Pieczarki,kraj,1 kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Pietruszka korzeń,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Pomarańcza,import,10 kg,kg,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Pomidor Casi,import,6 kg,kg,6.0,6.0,quoted_quantity,mapped,\N
+wgro,\N,Pomidory malinowe,kraj,6 kg,kg,6.0,6.0,quoted_quantity,mapped,\N
+wgro,\N,Pomidory szklarniowe,kraj,6 kg,kg,6.0,6.0,quoted_quantity,mapped,\N
+wgro,\N,Por,kraj,1 szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Rzodkiewki,import,20 szt.,piece,20.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+wgro,\N,Rzodkiewki,kraj,20 szt.,piece,20.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+wgro,\N,Sałata lodowa,kraj,1 szt.,piece,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Sałata masłowa,kraj,12 szt.,piece,12.0,12.0,quoted_quantity,mapped,\N
+wgro,\N,Seler korzeń,kraj,5 kg,kg,5.0,5.0,quoted_quantity,mapped,\N
+wgro,\N,Szczypior cienki,kraj,10 pęczków,bunch,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Szczypior gruby,kraj,10 pęczków,bunch,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Szczypior z cebulą,kraj,10 pęczków,bunch,10.0,10.0,quoted_quantity,mapped,\N
+wgro,\N,Truskawki,kraj,"0,5 kg",kg,0.5,0.5,quoted_quantity,mapped,\N
+wgro,\N,Winogrona,import,7 kg,kg,7.0,7.0,quoted_quantity,mapped,\N
+wgro,\N,Włoszczyzna,kraj,1 pęczek,bunch,1.0,1.0,quoted_quantity,mapped,\N
+wgro,\N,Ziemniaki,kraj,15 kg,kg,15.0,15.0,quoted_quantity,mapped,\N
+wgro,\N,Śliwki,import,1 kg,kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Ananas,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Ananas Miodowy,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Avocado,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Awokado Hass,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Banan,\N,"18,00 Kg",kg,18.0,18.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Cytryna Hiszpania,\N,"10,00 Kg",kg,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Cytryna Turcja,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Grejpfrut Sweetie,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Grejpfrut czerwony,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Gruszka Konferencja,\N,"12,00 Kg",kg,12.0,12.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Kiwi Gold,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Kiwi Nowa Zelandia,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Kiwi koszyk,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Limonka,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Mandarynka Grecja,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Mandarynka Hiszpania,\N,"10,00 Kg",kg,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Mandarynka RPA,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Mango,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Melon,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Nektarynka,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Pitahaya( smoczy owoc),\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Pomarańcza,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Pomelo,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Winogrono Jasne Hiszpania,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Winogrono bezpestkowe,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Winogrono ciemne Mołdawia,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Importowane,Winogrono ciemne Peru,\N,"8,20 Kg",kg,8.2,8.2,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Gruszka  Konferencja,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Gruszka Lukasówka,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Champion,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Cortland,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Empire,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Gala,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Jonaprince,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Ligol,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Lobo,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Papierówka,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Owoce Krajowe,Jabłko Szara Reneta,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Batat,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Brokuł,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Cebula biała,\N,"10,00 Kg",kg,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Cukinia,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Cykoria,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Imbir,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Ogórek,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Papryka Chili,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Papryka Czerwona,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Papryka żółta,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Pomidor Cherry Hiszpania,\N,"250,00 g",kg,0.25,0.25,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Pomidor Cherry gałązka,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Pomidor Jajko,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Rukola,\N,"100,00 g",kg,0.1,0.1,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Sałata Rzymska,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Sałata mix,\N,"150,00 g",kg,0.15,0.15,quoted_quantity,mapped,\N
+zjazdowa,Warzywa importowane,Seler naciowy,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Brokuł,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Brukselka,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Burak,\N,"10,00 Kg",kg,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Cebula czerwona,\N,"5,00 Kg",kg,5.0,5.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Cebula dymka ze szczypiorem,\N,"10,00 szt.",piece,10.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Warzywa krajowe,Cebula szalotka,\N,"5,00 Kg",kg,5.0,5.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Cebula z łuską,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Chrzan,\N,"5,00 Kg",kg,5.0,5.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Czosnek,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Dynia,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kalafior,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kalarepa,\N,"10,00 szt.",piece,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kapusta czerwona,\N,"10,00 Kg",kg,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kapusta kiszona,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kapusta pekińska,\N,"5,00 Kg",kg,5.0,5.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kapusta szatkowana,\N,"10,00 Kg",kg,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kapusta worek,\N,"20,00 Kg",kg,20.0,20.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Kapusta włoska,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Koper,\N,"10,00 szt.",piece,10.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Warzywa krajowe,Kukurydza,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Marchew,\N,"10,00 Kg",kg,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Nać Pietruszki,\N,"10,00 szt.",piece,10.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Warzywa krajowe,Ogórek,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Ogórek kiszony,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Ogórek małosolny,\N,"1,00 Kg",kg,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Pieczarka,\N,"3,00 Kg",kg,3.0,3.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Pietruszka,\N,"5,00 Kg",kg,5.0,5.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Pomidor,\N,"6,00 Kg",kg,6.0,6.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Pomidor malinowy,\N,"6,00 Kg",kg,6.0,6.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Por,\N,"10,00 szt.",piece,10.0,10.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Rzodkiewka,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Warzywa krajowe,Sałata,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Sałata lodowa,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Seler,\N,"5,00 Kg",kg,5.0,5.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,Szczypiorek,\N,"10,00 szt.",piece,10.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Warzywa krajowe,Włoszczyzna,\N,"10,00 szt.",piece,10.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Warzywa krajowe,Ziemniak,\N,"15,00 Kg",kg,15.0,15.0,quoted_quantity,mapped,\N
+zjazdowa,Warzywa krajowe,kapusta,\N,"1,00 szt.",piece,1.0,1.0,quoted_quantity,mapped,\N
+zjazdowa,Zioła,Bazylia mała,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Kolendra mała,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Liść laurowy,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Lubczyk mały,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Melisa mała,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Mięta duża,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Mięta mała,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Oregano małe,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Rozmaryn duży,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Rozmaryn mały,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Szczypiorek mały,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Tymianek duży,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.
+zjazdowa,Zioła,Tymianek mały,\N,"1,00 szt.",piece,1.0,\N,unknown,conditional,Ambiguous sale unit or price basis.

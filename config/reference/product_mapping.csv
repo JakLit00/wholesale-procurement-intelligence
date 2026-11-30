@@ -1,0 +1,474 @@
+﻿market_code,category_raw,product_name_raw,origin_raw,packaging_raw,canonical_product_code,mapping_status,mapping_confidence,requires_manual_review
+elizowka,Art. spożywcze,bazylia - zioła świeże,\N,szt,herb_basil_fresh,mapped,high,False
+elizowka,Art. spożywcze,boczek b/k,\N,kg,\N,unmapped,low,True
+elizowka,Art. spożywcze,bystra woda (5l),\N,szt,water_bystra,mapped,high,False
+elizowka,Art. spożywcze,"cisowianka gaz. (1,5l)",\N,szt,water_cisowianka_sparkling,mapped,high,False
+elizowka,Art. spożywcze,"cisowianka n/g. (1,5l)",\N,szt,water_cisowianka_still,mapped,high,False
+elizowka,Art. spożywcze,cukier,\N,kg,sugar,mapped,high,False
+elizowka,Art. spożywcze,daktyle,\N,kg,dates,mapped,medium,True
+elizowka,Art. spożywcze,dorsz (filet mrożony),\N,kg,cod_fillet_frozen,mapped,high,False
+elizowka,Art. spożywcze,dorsz wędzony,\N,kg,cod_smoked,mapped,high,False
+elizowka,Art. spożywcze,fasola Jaś duży,\N,kg,dry_bean_jas_large,mapped,high,False
+elizowka,Art. spożywcze,fasola Jaś karłowy,\N,kg,dry_bean_jas_dwarf,mapped,high,False
+elizowka,Art. spożywcze,fasola drobna Aura,\N,kg,dry_bean_aura,mapped,high,False
+elizowka,Art. spożywcze,figi suszone,\N,kg,fig_dried,mapped,high,False
+elizowka,Art. spożywcze,filet z kurczaka,\N,kg,chicken_fillet,mapped,high,False
+elizowka,Art. spożywcze,flaki wołowe mrożone,\N,kg,beef_tripe_frozen,mapped,high,False
+elizowka,Art. spożywcze,groch łupany,\N,kg,pea_split,mapped,high,False
+elizowka,Art. spożywcze,halibut (tusza mrożona),\N,kg,halibut_frozen,mapped,high,False
+elizowka,Art. spożywcze,jaja klasa L (63g - 73g),\N,szt,egg_l,mapped,high,False
+elizowka,Art. spożywcze,jaja klasa M,\N,szt,egg_m,mapped,high,False
+elizowka,Art. spożywcze,jaja klasa XL,\N,szt,egg_xl,mapped,high,False
+elizowka,Art. spożywcze,karczek,\N,kg,\N,unmapped,low,True
+elizowka,Art. spożywcze,kasza bulgur,\N,kg,bulgur,mapped,high,False
+elizowka,Art. spożywcze,kasza gryczana,\N,kg,buckwheat_groats,mapped,high,False
+elizowka,Art. spożywcze,kasza jaglana,\N,kg,millet_groats,mapped,high,False
+elizowka,Art. spożywcze,kasza jęczmienna,\N,kg,barley_groats,mapped,high,False
+elizowka,Art. spożywcze,kaszanka,\N,kg,blood_sausage,mapped,high,False
+elizowka,Art. spożywcze,kiełbasa zwyczajna,\N,kg,sausage_zwyczajna,mapped,high,False
+elizowka,Art. spożywcze,krewetki mrożone,\N,kg,shrimp_frozen,mapped,high,False
+elizowka,Art. spożywcze,kurczak,\N,kg,chicken,mapped,high,False
+elizowka,Art. spożywcze,lawenda (zioła),\N,szt,lavender,mapped,high,False
+elizowka,Art. spożywcze,liść laurowy,\N,szt,bay_leaf,mapped,high,False
+elizowka,Art. spożywcze,mak,\N,kg,poppy_seed,mapped,high,False
+elizowka,Art. spożywcze,makrela wędzona,\N,kg,mackerel_smoked,mapped,high,False
+elizowka,Art. spożywcze,masło Extra,\N,200 g,butter_extra,mapped,high,False
+elizowka,Art. spożywcze,migdały,\N,kg,almond,mapped,high,False
+elizowka,Art. spożywcze,miruna ze skórą (filet),\N,kg,hoki_fillet_skin,mapped,high,False
+elizowka,Art. spożywcze,mięta - zioła świeże,\N,szt,herb_mint_fresh,mapped,high,False
+elizowka,Art. spożywcze,"mleko 3,2%",\N,l,milk_32,mapped,high,False
+elizowka,Art. spożywcze,morela suszona,\N,kg,apricot_dried,mapped,high,False
+elizowka,Art. spożywcze,morszczuk (tusza mrożona),\N,kg,hake_frozen,mapped,high,False
+elizowka,Art. spożywcze,mąka pszenna,\N,kg,wheat_flour,mapped,high,False
+elizowka,Art. spożywcze,olej rzepakowy,\N,l,rapeseed_oil,mapped,high,False
+elizowka,Art. spożywcze,orzech włoski z łupiną,\N,kg,walnut_inshell,mapped,high,False
+elizowka,Art. spożywcze,orzechy włoskie łuskane,\N,kg,walnut_shelled,mapped,high,False
+elizowka,Art. spożywcze,pestki dyni bez łupiny,\N,kg,pumpkin_seed_shelled,mapped,high,False
+elizowka,Art. spożywcze,pestki dyni z łupiną,\N,kg,pumpkin_seed_inshell,mapped,high,False
+elizowka,Art. spożywcze,pistacje solone,\N,kg,pistachio_salted,mapped,high,False
+elizowka,Art. spożywcze,polędwica sopocka,\N,kg,sopocka_loin,mapped,high,False
+elizowka,Art. spożywcze,polędwiczki wieprzowe,\N,kg,pork_tenderloin,mapped,high,False
+elizowka,Art. spożywcze,płaty śledziowe solone,\N,kg,herring_salted,mapped,high,False
+elizowka,Art. spożywcze,rodzynki,\N,kg,raisins,mapped,high,False
+elizowka,Art. spożywcze,rozmaryn - zioła świeże,\N,szt,herb_rosemary_fresh,mapped,high,False
+elizowka,Art. spożywcze,schab bez kości,\N,kg,pork_loin_boneless,mapped,high,False
+elizowka,Art. spożywcze,ser biały półtłusty,\N,kg,curd_semifat,mapped,high,False
+elizowka,Art. spożywcze,ser biały tłusty,\N,kg,curd_fullfat,mapped,high,False
+elizowka,Art. spożywcze,ser żółty Edamski,\N,kg,edam,mapped,high,False
+elizowka,Art. spożywcze,siemię lniane,\N,kg,flax_seed,mapped,high,False
+elizowka,Art. spożywcze,soczewica,\N,kg,lentil,mapped,high,False
+elizowka,Art. spożywcze,szponder wołowy,\N,kg,beef_short_ribs,mapped,high,False
+elizowka,Art. spożywcze,szprot wędzony,\N,kg,sprat_smoked,mapped,high,False
+elizowka,Art. spożywcze,szynka wieprzowa,\N,kg,pork_leg,mapped,medium,True
+elizowka,Art. spożywcze,słonecznik łuskany,\N,kg,sunflower_seed_shelled,mapped,high,False
+elizowka,Art. spożywcze,udziec wołowy,\N,kg,beef_leg,mapped,high,False
+elizowka,Art. spożywcze,śliwka suszona,\N,kg,plum_dried,mapped,high,False
+elizowka,Art. spożywcze,żeberka,\N,kg,\N,unmapped,low,True
+elizowka,Grzyby,boczniak,\N,kg,oyster_mushroom,mapped,high,False
+elizowka,Grzyby,pieczarka,\N,kg,button_mushroom,mapped,high,False
+elizowka,Owoce,ananas,\N,szt,pineapple,mapped,high,False
+elizowka,Owoce,arbuz,\N,kg,watermelon,mapped,high,False
+elizowka,Owoce,awokado,\N,szt,avocado,mapped,high,False
+elizowka,Owoce,awokado Hass,\N,szt,avocado_hass,mapped,high,False
+elizowka,Owoce,banany,\N,kg,banana,mapped,high,False
+elizowka,Owoce,borówka,\N,250g,\N,unmapped,low,True
+elizowka,Owoce,cytryny,\N,kg,lemon,mapped,high,False
+elizowka,Owoce,grapefruity czerwone,\N,kg,grapefruit_red,mapped,high,False
+elizowka,Owoce,gruszki Konferencja,\N,kg,pear_conference,mapped,high,False
+elizowka,Owoce,imbir,\N,kg,ginger,mapped,high,False
+elizowka,Owoce,jabłka Boscoop,\N,kg,apple_boskoop,mapped,medium,True
+elizowka,Owoce,jabłka Champion,\N,kg,apple_champion,mapped,high,False
+elizowka,Owoce,jabłka Cortland,\N,kg,apple_cortland,mapped,high,False
+elizowka,Owoce,jabłka Gala,\N,kg,apple_gala,mapped,high,False
+elizowka,Owoce,jabłka Ligol,\N,kg,apple_ligol,mapped,high,False
+elizowka,Owoce,jabłka Lobo,\N,kg,apple_lobo,mapped,high,False
+elizowka,Owoce,kiwi,\N,kg,kiwi,mapped,high,False
+elizowka,Owoce,limonka,\N,kg,lime,mapped,high,False
+elizowka,Owoce,mandarynki,\N,kg,mandarin,mapped,high,False
+elizowka,Owoce,mango,\N,szt,mango,mapped,high,False
+elizowka,Owoce,melon,\N,szt,melon,mapped,high,False
+elizowka,Owoce,pomarańcze,\N,kg,orange,mapped,high,False
+elizowka,Owoce,winogrona białe,\N,kg,grape_white,mapped,high,False
+elizowka,Owoce,winogrona czarne,\N,kg,grape_black,mapped,high,False
+elizowka,Owoce,śliwka Prezydent,\N,kg,plum_president,mapped,high,False
+elizowka,Owoce,śliwka Węgierska,\N,kg,plum_wegierska,mapped,high,False
+elizowka,Warzywa,bakłażan,\N,kg,aubergine,mapped,high,False
+elizowka,Warzywa,batat,\N,kg,sweet_potato,mapped,high,False
+elizowka,Warzywa,brokuł,\N,szt,broccoli,mapped,high,False
+elizowka,Warzywa,burak czerwony,\N,kg,beetroot,mapped,high,False
+elizowka,Warzywa,cebula,\N,kg,onion,mapped,high,False
+elizowka,Warzywa,cebula cukrowa,\N,kg,onion_sweet,mapped,high,False
+elizowka,Warzywa,cebula czerwona,\N,kg,onion_red,mapped,high,False
+elizowka,Warzywa,cebula szalotka,\N,200g,shallot,mapped,high,False
+elizowka,Warzywa,cukinia,\N,kg,courgette,mapped,high,False
+elizowka,Warzywa,czosnek,\N,szt,garlic,mapped,high,False
+elizowka,Warzywa,dynia,\N,kg,pumpkin,mapped,high,False
+elizowka,Warzywa,fasolka szparagowa żółta,\N,kg,green_bean_yellow,mapped,high,False
+elizowka,Warzywa,kalafior,\N,szt,cauliflower,mapped,high,False
+elizowka,Warzywa,kalarepa,\N,szt,kohlrabi,mapped,high,False
+elizowka,Warzywa,kapusta,\N,szt,cabbage,mapped,high,False
+elizowka,Warzywa,kapusta czerwona,\N,kg,cabbage_red,mapped,high,False
+elizowka,Warzywa,kapusta kiszona,\N,kg,cabbage_fermented,mapped,high,False
+elizowka,Warzywa,kapusta pekińska,\N,kg,cabbage_chinese,mapped,high,False
+elizowka,Warzywa,kapusta włoska,\N,szt,cabbage_savoy,mapped,high,False
+elizowka,Warzywa,koper,\N,pęczek,dill,mapped,high,False
+elizowka,Warzywa,kukurydza,\N,szt.,sweetcorn,mapped,high,False
+elizowka,Warzywa,marchew,\N,kg,carrot,mapped,high,False
+elizowka,Warzywa,natka z pietruszki,\N,pęczek,parsley_leaves,mapped,high,False
+elizowka,Warzywa,ogórek długi kraj.,\N,kg,cucumber_long,mapped,high,False
+elizowka,Warzywa,ogórek kiszony,\N,kg,cucumber_fermented,mapped,high,False
+elizowka,Warzywa,ogórek krótki kraj.,\N,kg,cucumber_short,mapped,high,False
+elizowka,Warzywa,papryka czerwona,\N,kg,pepper_red,mapped,high,False
+elizowka,Warzywa,papryka ostra,\N,kg,pepper_hot,mapped,high,False
+elizowka,Warzywa,pietruszka,\N,kg,parsley_root,mapped,high,False
+elizowka,Warzywa,pomidor,\N,kg,tomato,mapped,high,False
+elizowka,Warzywa,pomidor koktajlowy,\N,kg,tomato_cherry,mapped,high,False
+elizowka,Warzywa,pomidor malinowy,\N,kg,tomato_raspberry,mapped,high,False
+elizowka,Warzywa,por,\N,szt.,leek,mapped,high,False
+elizowka,Warzywa,rucola,\N,100 g,rocket,mapped,high,False
+elizowka,Warzywa,rzepa biała,\N,kg,turnip_white,mapped,high,False
+elizowka,Warzywa,rzepa czarna,\N,kg,turnip_black,mapped,medium,True
+elizowka,Warzywa,rzodkiewka,\N,pęczek,radish,mapped,high,False
+elizowka,Warzywa,sałata lodowa,\N,szt,lettuce_iceberg,mapped,high,False
+elizowka,Warzywa,sałata masłowa,\N,szt,lettuce_butterhead,mapped,high,False
+elizowka,Warzywa,sałata mix,\N,100 g,lettuce_mix,mapped,medium,True
+elizowka,Warzywa,sałata rzymska,\N,szt,lettuce_romaine,mapped,high,False
+elizowka,Warzywa,seler,\N,kg,celeriac,mapped,high,False
+elizowka,Warzywa,seler naciowy,\N,szt,celery_stalk,mapped,high,False
+elizowka,Warzywa,szczypior,\N,szt,chives_unspecified,mapped,medium,True
+elizowka,Warzywa,włoszczyzna,\N,pęczek,soup_vegetables,mapped,medium,True
+elizowka,Warzywa,ziemniak,\N,kg,potato,mapped,high,False
+targpiast,\N,-,\N,kg,\N,unmapped,low,True
+targpiast,\N,Agrest,\N,250g,gooseberry,mapped,high,False
+targpiast,\N,Agrest czerwony,\N,kg,gooseberry_red,mapped,high,False
+targpiast,\N,Agrest czerwony,\N,kg.,gooseberry_red,mapped,high,False
+targpiast,\N,Agrest zielony,\N,250g,gooseberry_green,mapped,high,False
+targpiast,\N,Ananasy,\N,szt.,pineapple,mapped,high,False
+targpiast,\N,Arbuz,\N,kg.,watermelon,mapped,high,False
+targpiast,\N,Awokado,\N,szt.,avocado,mapped,high,False
+targpiast,\N,Bakłażan,\N,kg.,aubergine,mapped,high,False
+targpiast,\N,Banany,\N,kg.,banana,mapped,high,False
+targpiast,\N,Boczniaki,\N,kg.,oyster_mushroom,mapped,high,False
+targpiast,\N,Borówka amerykańska,\N,kg,blueberry_highbush,mapped,high,False
+targpiast,\N,Botwina,\N,pęczek,beet_leaves,mapped,high,False
+targpiast,\N,Botwinka z burakiem,\N,pęczek,beet_leaves_with_root,mapped,high,False
+targpiast,\N,Brokuły,\N,szt.,broccoli,mapped,high,False
+targpiast,\N,Brukselka,\N,kg.,brussels_sprout,mapped,high,False
+targpiast,\N,Brzoskwinia,\N,kg.,peach,mapped,high,False
+targpiast,\N,Buraki,\N,kg.,beetroot,mapped,high,False
+targpiast,\N,Bób,\N,"0,5kg",broad_bean,mapped,high,False
+targpiast,\N,Cebula,\N,kg.,onion,mapped,high,False
+targpiast,\N,Cebula czerwona,\N,kg.,onion_red,mapped,high,False
+targpiast,\N,Chrzan,\N,kg.,horseradish,mapped,high,False
+targpiast,\N,Cukinia,\N,kg.,courgette,mapped,high,False
+targpiast,\N,Cytryna,\N,kg.,lemon,mapped,high,False
+targpiast,\N,Czereśnia,\N,kg,sweet_cherry,mapped,high,False
+targpiast,\N,Czereśnie,\N,kg,sweet_cherry,mapped,high,False
+targpiast,\N,Czosnek,\N,główka,garlic,mapped,high,False
+targpiast,\N,Dynia,\N,kg.,pumpkin,mapped,high,False
+targpiast,\N,Dynia Hokkaido,\N,kg.,pumpkin_hokkaido,mapped,high,False
+targpiast,\N,Fasola  szparagowa,\N,kg,green_bean,mapped,high,False
+targpiast,\N,Fasola (drobna),\N,kg.,dry_bean_small,mapped,high,False
+targpiast,\N,Fasola jaś (średnia),\N,kg.,dry_bean_jas_medium,mapped,high,False
+targpiast,\N,Fasola jaś duża (polska),\N,kg.,dry_bean_jas_large,mapped,high,False
+targpiast,\N,Fasola szparagowa (żółta),\N,kg.,green_bean_yellow,mapped,high,False
+targpiast,\N,Grapefruity czerwone,\N,kg.,grapefruit_red,mapped,high,False
+targpiast,\N,Groch niełuskany,\N,kg.,pea_unhulled,mapped,high,False
+targpiast,\N,Groch łuskany,\N,kg.,pea_hulled,mapped,high,False
+targpiast,\N,Gruszki krajowe,\N,kg.,pear,mapped,high,False
+targpiast,\N,Grzyby Kurki,\N,kg.,chanterelle,mapped,high,False
+targpiast,\N,Grzyby podgrzybki,\N,kg,bay_bolete,mapped,high,False
+targpiast,\N,Imbir,\N,kg.,ginger,mapped,high,False
+targpiast,\N,Jabłka krajowe,\N,kg.,apple,mapped,high,False
+targpiast,\N,Jagoda,\N,kg,\N,unmapped,low,True
+targpiast,\N,Jagoda  kamczacka,\N,250g,haskap,mapped,high,False
+targpiast,\N,"Jajka M,L",\N,szt.,egg_m_l,mapped,medium,True
+targpiast,\N,Jajka S,\N,szt.,egg_s,mapped,high,False
+targpiast,\N,Jajka XL,\N,szt.,egg_xl,mapped,high,False
+targpiast,\N,Jajka przepiórcze,\N,18 szt,quail_egg,mapped,high,False
+targpiast,\N,Jarmuż,\N,250g,kale,mapped,high,False
+targpiast,\N,Jarmuż,\N,pęczek,kale,mapped,high,False
+targpiast,\N,Jeżyna,\N,125g,blackberry,mapped,high,False
+targpiast,\N,Jeżyna,\N,250g,blackberry,mapped,high,False
+targpiast,\N,Jeżyna,\N,kg.,blackberry,mapped,high,False
+targpiast,\N,Kalafiory,\N,szt.,cauliflower,mapped,high,False
+targpiast,\N,Kalarepa,\N,szt.,kohlrabi,mapped,high,False
+targpiast,\N,Kapusta  młoda,\N,główka,cabbage_young,mapped,high,False
+targpiast,\N,Kapusta  szatkowana,\N,kg.,cabbage_shredded,mapped,high,False
+targpiast,\N,Kapusta biała,\N,kg.,cabbage_white,mapped,high,False
+targpiast,\N,Kapusta biała,\N,szt.,cabbage_white,mapped,high,False
+targpiast,\N,Kapusta czerwona,\N,kg.,cabbage_red,mapped,high,False
+targpiast,\N,Kapusta kiszona,\N,kg,cabbage_fermented,mapped,high,False
+targpiast,\N,Kapusta młoda,\N,szt.,cabbage_young,mapped,high,False
+targpiast,\N,Kapusta pekińska,\N,kg.,cabbage_chinese,mapped,high,False
+targpiast,\N,Kapusta szatkowana,\N,10 kg,cabbage_shredded,mapped,high,False
+targpiast,\N,Kapusta włoska krajowa,\N,szt.,cabbage_savoy,mapped,high,False
+targpiast,\N,Kiwi,\N,kg.,kiwi,mapped,high,False
+targpiast,\N,Kiwi,\N,szt.,kiwi,mapped,high,False
+targpiast,\N,Koper do kiszenia,\N,pęczek,dill_pickling,mapped,high,False
+targpiast,\N,Koperek,\N,pęczek,dill,mapped,high,False
+targpiast,\N,Kukurydza,\N,kolba,sweetcorn,mapped,high,False
+targpiast,\N,Kukurydza,\N,szt.,sweetcorn,mapped,high,False
+targpiast,\N,Kurki,\N,kg.,chanterelle,mapped,high,False
+targpiast,\N,Lubczyk,\N,pęczek,lovage,mapped,high,False
+targpiast,\N,Mak,\N,kg.,poppy_seed,mapped,high,False
+targpiast,\N,Maliny,\N,125g,raspberry,mapped,high,False
+targpiast,\N,Maliny,\N,kg,raspberry,mapped,high,False
+targpiast,\N,Mandarynki,\N,kg.,mandarin,mapped,high,False
+targpiast,\N,Marchew,\N,kg.,carrot,mapped,high,False
+targpiast,\N,Marchew import,\N,kg.,carrot,mapped,high,False
+targpiast,\N,Marchew młoda z nacią,\N,pęczek,carrot_young_tops,mapped,high,False
+targpiast,\N,Melony zielony /żółty,\N,szt.,melon_green_yellow,mapped,medium,True
+targpiast,\N,Migdały,\N,kg.,almond,mapped,high,False
+targpiast,\N,Morela,\N,kg,apricot,mapped,high,False
+targpiast,\N,Morela,\N,kg.,apricot,mapped,high,False
+targpiast,\N,Morela suszona,\N,kg.,apricot_dried,mapped,high,False
+targpiast,\N,Nać pietruszki,\N,pęczek,parsley_leaves,mapped,high,False
+targpiast,\N,Nektarynka,\N,kg.,nectarine,mapped,high,False
+targpiast,\N,Ogórki gruntowe,\N,kg.,cucumber_field,mapped,high,False
+targpiast,\N,Ogórki kiszone,\N,kg.,cucumber_fermented,mapped,high,False
+targpiast,\N,Ogórki szklarniowe,\N,kg.,cucumber_greenhouse,mapped,high,False
+targpiast,\N,Orzechy brazylijskie,\N,kg.,brazil_nut,mapped,high,False
+targpiast,\N,Orzechy laskowe niełuskane,\N,kg.,hazelnut_inshell,mapped,high,False
+targpiast,\N,Orzechy nerkowca,\N,kg.,cashew,mapped,high,False
+targpiast,\N,Orzechy włoskie niełuskane,\N,kg.,walnut_inshell,mapped,high,False
+targpiast,\N,Orzechy włoskie łuskane,\N,kg.,walnut_shelled,mapped,high,False
+targpiast,\N,Papryka biała rożek,\N,kg.,pepper_white_horn,mapped,high,False
+targpiast,\N,Papryka chili,\N,kg.,pepper_chili,mapped,high,False
+targpiast,\N,Papryka czerwona,\N,kg.,pepper_red,mapped,high,False
+targpiast,\N,Papryka zielona,\N,kg.,pepper_green,mapped,high,False
+targpiast,\N,Papryka żółta,\N,kg.,pepper_yellow,mapped,high,False
+targpiast,\N,Pestki dyni niełuskane,\N,kg.,pumpkin_seed_inshell,mapped,high,False
+targpiast,\N,Pestki dyni łuskane,\N,5 kg.,pumpkin_seed_shelled,mapped,high,False
+targpiast,\N,Pestki dyni łuskane,\N,kg.,pumpkin_seed_shelled,mapped,high,False
+targpiast,\N,Pieczarki,\N,kg.,button_mushroom,mapped,high,False
+targpiast,\N,Pietruszka,\N,kg.,parsley_root,mapped,high,False
+targpiast,\N,Pistacje,\N,kg.,pistachio,mapped,high,False
+targpiast,\N,Podgrzybek,\N,kg,bay_bolete,mapped,high,False
+targpiast,\N,Pomarańcze,\N,kg.,orange,mapped,high,False
+targpiast,\N,Pomidor Lima,\N,kg.,tomato_lima,mapped,high,False
+targpiast,\N,Pomidor Lima (szklarnia),\N,kg.,tomato_lima_greenhouse,mapped,high,False
+targpiast,\N,Pomidory,\N,kg.,tomato,mapped,high,False
+targpiast,\N,Pomidory lima,\N,kg.,tomato_lima,mapped,high,False
+targpiast,\N,Pomidory malinowe,\N,kg.,tomato_raspberry,mapped,high,False
+targpiast,\N,Por krajowy,\N,szt.,leek,mapped,high,False
+targpiast,\N,Porzeczka,\N,kg.,currant,mapped,high,False
+targpiast,\N,Porzeczka biała,\N,kg.,currant_white,mapped,high,False
+targpiast,\N,Porzeczka czarna,\N,kg.,currant_black,mapped,high,False
+targpiast,\N,Porzeczka czerwona,\N,kg.,currant_red,mapped,high,False
+targpiast,\N,Rabarbar,\N,kg,rhubarb,mapped,high,False
+targpiast,\N,Rzodkiew biała import,\N,kg.,radish_white,mapped,high,False
+targpiast,\N,Rzodkiewka,\N,pęczek,radish,mapped,high,False
+targpiast,\N,Sałata,\N,szt.,lettuce,mapped,high,False
+targpiast,\N,Sałata lodowa,\N,szt.,lettuce_iceberg,mapped,high,False
+targpiast,\N,Seler,\N,kg.,celeriac,mapped,high,False
+targpiast,\N,Szczaw,\N,pęczek,sorrel,mapped,high,False
+targpiast,\N,Szczypior,\N,pęczek,chives_unspecified,mapped,medium,True
+targpiast,\N,Szczypior z cebulką,\N,pęczek,spring_onion,mapped,high,False
+targpiast,\N,Szparagi,\N,pęczek,asparagus,mapped,high,False
+targpiast,\N,Szparagi białe,\N,pęczek,asparagus_white,mapped,high,False
+targpiast,\N,Szparagi zielone,\N,pęczek,asparagus_green,mapped,high,False
+targpiast,\N,Szpinak,\N,250g,spinach,mapped,high,False
+targpiast,\N,Szpinak,\N,kg,spinach,mapped,high,False
+targpiast,\N,Szpinak baby,\N,100 gr.,spinach_baby,mapped,high,False
+targpiast,\N,Słonecznik,\N,szt.,\N,unmapped,low,True
+targpiast,\N,Słonecznik łuskany,\N,kg.,sunflower_seed_shelled,mapped,high,False
+targpiast,\N,Truskawki,\N,kg.,strawberry,mapped,high,False
+targpiast,\N,Winogrona białe,\N,kg.,grape_white,mapped,high,False
+targpiast,\N,Winogrona czerwone,\N,kg.,grape_red,mapped,high,False
+targpiast,\N,Wiśnia,\N,kg,sour_cherry,mapped,high,False
+targpiast,\N,Włoszczyzna,\N,szt.,soup_vegetables,mapped,medium,True
+targpiast,\N,Zestaw do kiszenia,\N,pęczek,pickling_set,mapped,medium,True
+targpiast,\N,Ziemniak młody,\N,kg.,potato_young,mapped,high,False
+targpiast,\N,Ziemniaki,\N,kg,potato,mapped,high,False
+targpiast,\N,Ziemniaki krajowe,\N,kg.,potato,mapped,high,False
+targpiast,\N,Śliwka,\N,kg.,plum,mapped,high,False
+targpiast,\N,Żurawina suszona,\N,kg.,cranberry_dried,mapped,high,False
+wgro,\N,Arbuzy bezpestkowe,import,1 kg,watermelon_seedless,mapped,high,False
+wgro,\N,Bakłażany,kraj,5 kg,aubergine,mapped,high,False
+wgro,\N,Banany,import,18 kg,banana,mapped,high,False
+wgro,\N,Boczniaki,kraj,200 g,oyster_mushroom,mapped,high,False
+wgro,\N,Borówki amerykańskie,import,1 kg,blueberry_highbush,mapped,high,False
+wgro,\N,Borówki amerykańskie,import,125g,blueberry_highbush,mapped,high,False
+wgro,\N,Brokuły,import,10 szt.,broccoli,mapped,high,False
+wgro,\N,Brokuły,kraj,1 szt.,broccoli,mapped,high,False
+wgro,\N,Brukselka,kraj,5 kg,brussels_sprout,mapped,high,False
+wgro,\N,Buraki czerwone,kraj,5 kg,beetroot,mapped,high,False
+wgro,\N,Cebula biała obrana,kraj,5 kg,onion_white_peeled,mapped,high,False
+wgro,\N,Cebula biała w łuskach,kraj,10 kg,onion_white_unpeeled,mapped,high,False
+wgro,\N,Cebula czerwona w łuskach,kraj,5 kg,onion_red_unpeeled,mapped,high,False
+wgro,\N,Cukinie,import,5 kg,courgette,mapped,high,False
+wgro,\N,Cytryny,import,10 kg,lemon,mapped,high,False
+wgro,\N,Czosnek,kraj,1 szt.,garlic,mapped,high,False
+wgro,\N,Dynia Hokkaido,kraj,10 kg,pumpkin_hokkaido,mapped,high,False
+wgro,\N,Dynia Patison,kraj,5 kg,pattypan,mapped,high,False
+wgro,\N,Grapefruity,import,14 kg,grapefruit,mapped,high,False
+wgro,\N,Gruszka Konferencja,kraj,20 kg,pear_conference,mapped,high,False
+wgro,\N,Gruszka Lukasówka,kraj,20 kg,pear_lukasowka,mapped,high,False
+wgro,\N,Gruszki,import,10 kg,pear,mapped,high,False
+wgro,\N,Jabłka Alwa,kraj,15 kg,apple_alwa,mapped,high,False
+wgro,\N,Jabłka Booskop,kraj,15 kg,apple_boskoop,mapped,medium,True
+wgro,\N,Jabłka Champion,kraj,15 kg,apple_champion,mapped,high,False
+wgro,\N,Jabłka Cortland,kraj,15 kg,apple_cortland,mapped,high,False
+wgro,\N,Jabłka Golden Delicious,kraj,15 kg,apple_golden_delicious,mapped,high,False
+wgro,\N,Jabłka Ligol,kraj,15 kg,apple_ligol,mapped,high,False
+wgro,\N,Jabłka Lobo,kraj,15 kg,apple_lobo,mapped,high,False
+wgro,\N,Jabłka Prince,kraj,15 kg,apple_prince,mapped,medium,True
+wgro,\N,Jabłka Red Cap,kraj,15 kg,apple_red_cap,mapped,high,False
+wgro,\N,Jabłka Rubin,kraj,15 kg,apple_rubin,mapped,high,False
+wgro,\N,Kaki,import,14 szt.,persimmon,mapped,high,False
+wgro,\N,Kalafior,import,6 szt.,cauliflower,mapped,high,False
+wgro,\N,Kalafior,kraj,6 szt.,cauliflower,mapped,high,False
+wgro,\N,Kalarepa,kraj,10 szt.,kohlrabi,mapped,high,False
+wgro,\N,Kapusta biała,kraj,10 kg,cabbage_white,mapped,high,False
+wgro,\N,Kapusta czerwona,kraj,1 szt.,cabbage_red,mapped,high,False
+wgro,\N,Kapusta czerwona,kraj,10 kg,cabbage_red,mapped,high,False
+wgro,\N,Kapusta kiszona,kraj,1 kg,cabbage_fermented,mapped,high,False
+wgro,\N,Kapusta kiszona,kraj,"2,5 kg",cabbage_fermented,mapped,high,False
+wgro,\N,Kapusta kiszona,kraj,5 kg,cabbage_fermented,mapped,high,False
+wgro,\N,Kapusta pekińska,kraj,1 szt.,cabbage_chinese,mapped,high,False
+wgro,\N,Kiwi,import,10 kg,kiwi,mapped,high,False
+wgro,\N,Kiwi,import,30 szt.,kiwi,mapped,high,False
+wgro,\N,Koperek,kraj,1 pęczek,dill,mapped,high,False
+wgro,\N,Maliny,kraj,250 g,raspberry,mapped,high,False
+wgro,\N,Mandarynki,import,10 kg,mandarin,mapped,high,False
+wgro,\N,Marchew,kraj,10 kg,carrot,mapped,high,False
+wgro,\N,Nać pietruszki,kraj,10 pęczków,parsley_leaves,mapped,high,False
+wgro,\N,Ogórki kiszone,kraj,"0,5 kg",cucumber_fermented,mapped,high,False
+wgro,\N,Ogórki kiszone,kraj,"1,5 kg",cucumber_fermented,mapped,high,False
+wgro,\N,Ogórki kiszone,kraj,3 kg,cucumber_fermented,mapped,high,False
+wgro,\N,Ogórki szklarniowe,import,"4,5 kg",cucumber_greenhouse,mapped,high,False
+wgro,\N,Ogórki szklarniowe,kraj,5 kg,cucumber_greenhouse,mapped,high,False
+wgro,\N,Orzechy laskowe,kraj,10 kg,hazelnut,mapped,high,False
+wgro,\N,Orzechy laskowe łuskane,kraj,5 kg,hazelnut_shelled,mapped,high,False
+wgro,\N,Orzechy włoskie,kraj,10 kg,walnut,mapped,high,False
+wgro,\N,Orzechy włoskie Jacek,kraj,10 kg,walnut_jacek,mapped,high,False
+wgro,\N,Orzechy włoskie łuskane,kraj,5 kg,walnut_shelled,mapped,high,False
+wgro,\N,Papryka czerwona,import,5 kg,pepper_red,mapped,high,False
+wgro,\N,Papryka żółta,import,5 kg,pepper_yellow,mapped,high,False
+wgro,\N,Pieczarki,kraj,1 kg,button_mushroom,mapped,high,False
+wgro,\N,Pietruszka korzeń,kraj,5 kg,parsley_root,mapped,high,False
+wgro,\N,Pomarańcza,import,10 kg,orange,mapped,high,False
+wgro,\N,Pomidor Casi,import,6 kg,\N,unmapped,low,True
+wgro,\N,Pomidory malinowe,kraj,6 kg,tomato_raspberry,mapped,high,False
+wgro,\N,Pomidory szklarniowe,kraj,6 kg,tomato_greenhouse,mapped,high,False
+wgro,\N,Por,kraj,1 szt.,leek,mapped,high,False
+wgro,\N,Rzodkiewki,import,20 szt.,radish,mapped,high,False
+wgro,\N,Rzodkiewki,kraj,20 szt.,radish,mapped,high,False
+wgro,\N,Sałata lodowa,kraj,1 szt.,lettuce_iceberg,mapped,high,False
+wgro,\N,Sałata masłowa,kraj,12 szt.,lettuce_butterhead,mapped,high,False
+wgro,\N,Seler korzeń,kraj,5 kg,celeriac,mapped,high,False
+wgro,\N,Szczypior cienki,kraj,10 pęczków,chives_thin,mapped,high,False
+wgro,\N,Szczypior gruby,kraj,10 pęczków,chives_thick,mapped,high,False
+wgro,\N,Szczypior z cebulą,kraj,10 pęczków,spring_onion,mapped,high,False
+wgro,\N,Truskawki,kraj,"0,5 kg",strawberry,mapped,high,False
+wgro,\N,Winogrona,import,7 kg,grape,mapped,high,False
+wgro,\N,Włoszczyzna,kraj,1 pęczek,soup_vegetables,mapped,medium,True
+wgro,\N,Ziemniaki,kraj,15 kg,potato,mapped,high,False
+wgro,\N,Śliwki,import,1 kg,plum,mapped,high,False
+zjazdowa,Owoce Importowane,Ananas,\N,"1,00 szt.",pineapple,mapped,high,False
+zjazdowa,Owoce Importowane,Ananas Miodowy,\N,"1,00 szt.",pineapple_honey,mapped,high,False
+zjazdowa,Owoce Importowane,Avocado,\N,"1,00 szt.",avocado,mapped,high,False
+zjazdowa,Owoce Importowane,Awokado Hass,\N,"1,00 szt.",avocado_hass,mapped,high,False
+zjazdowa,Owoce Importowane,Banan,\N,"18,00 Kg",banana,mapped,high,False
+zjazdowa,Owoce Importowane,Cytryna Hiszpania,\N,"10,00 Kg",lemon,mapped,high,False
+zjazdowa,Owoce Importowane,Cytryna Turcja,\N,"1,00 Kg",lemon,mapped,high,False
+zjazdowa,Owoce Importowane,Grejpfrut Sweetie,\N,"1,00 Kg",sweetie,mapped,high,False
+zjazdowa,Owoce Importowane,Grejpfrut czerwony,\N,"1,00 Kg",grapefruit_red,mapped,high,False
+zjazdowa,Owoce Importowane,Gruszka Konferencja,\N,"12,00 Kg",pear_conference,mapped,high,False
+zjazdowa,Owoce Importowane,Kiwi Gold,\N,"1,00 szt.",kiwi_gold,mapped,high,False
+zjazdowa,Owoce Importowane,Kiwi Nowa Zelandia,\N,"1,00 szt.",kiwi,mapped,high,False
+zjazdowa,Owoce Importowane,Kiwi koszyk,\N,"1,00 Kg",kiwi,mapped,high,False
+zjazdowa,Owoce Importowane,Limonka,\N,"1,00 Kg",lime,mapped,high,False
+zjazdowa,Owoce Importowane,Mandarynka Grecja,\N,"1,00 Kg",mandarin,mapped,high,False
+zjazdowa,Owoce Importowane,Mandarynka Hiszpania,\N,"10,00 Kg",mandarin,mapped,high,False
+zjazdowa,Owoce Importowane,Mandarynka RPA,\N,"1,00 Kg",mandarin,mapped,high,False
+zjazdowa,Owoce Importowane,Mango,\N,"1,00 szt.",mango,mapped,high,False
+zjazdowa,Owoce Importowane,Melon,\N,"1,00 szt.",melon,mapped,high,False
+zjazdowa,Owoce Importowane,Nektarynka,\N,"1,00 Kg",nectarine,mapped,high,False
+zjazdowa,Owoce Importowane,Pitahaya( smoczy owoc),\N,"1,00 szt.",dragon_fruit,mapped,high,False
+zjazdowa,Owoce Importowane,Pomarańcza,\N,"1,00 Kg",orange,mapped,high,False
+zjazdowa,Owoce Importowane,Pomelo,\N,"1,00 szt.",pomelo,mapped,high,False
+zjazdowa,Owoce Importowane,Winogrono Jasne Hiszpania,\N,"1,00 Kg",grape_white,mapped,high,False
+zjazdowa,Owoce Importowane,Winogrono bezpestkowe,\N,"1,00 Kg",grape_seedless,mapped,high,False
+zjazdowa,Owoce Importowane,Winogrono ciemne Mołdawia,\N,"1,00 Kg",grape_dark,mapped,high,False
+zjazdowa,Owoce Importowane,Winogrono ciemne Peru,\N,"8,20 Kg",grape_dark,mapped,high,False
+zjazdowa,Owoce Krajowe,Gruszka  Konferencja,\N,"1,00 Kg",pear_conference,mapped,high,False
+zjazdowa,Owoce Krajowe,Gruszka Lukasówka,\N,"1,00 Kg",pear_lukasowka,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Champion,\N,"15,00 Kg",apple_champion,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Cortland,\N,"15,00 Kg",apple_cortland,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Empire,\N,"15,00 Kg",apple_empire,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Gala,\N,"15,00 Kg",apple_gala,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Jonaprince,\N,"15,00 Kg",apple_jonaprince,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Ligol,\N,"15,00 Kg",apple_ligol,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Lobo,\N,"15,00 Kg",apple_lobo,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Papierówka,\N,"15,00 Kg",apple_papierowka,mapped,high,False
+zjazdowa,Owoce Krajowe,Jabłko Szara Reneta,\N,"15,00 Kg",apple_szara_reneta,mapped,high,False
+zjazdowa,Warzywa importowane,Batat,\N,"1,00 Kg",sweet_potato,mapped,high,False
+zjazdowa,Warzywa importowane,Brokuł,\N,"1,00 szt.",broccoli,mapped,high,False
+zjazdowa,Warzywa importowane,Cebula biała,\N,"10,00 Kg",onion_white,mapped,high,False
+zjazdowa,Warzywa importowane,Cukinia,\N,"1,00 Kg",courgette,mapped,high,False
+zjazdowa,Warzywa importowane,Cykoria,\N,"1,00 szt.",chicory,mapped,high,False
+zjazdowa,Warzywa importowane,Imbir,\N,"1,00 Kg",ginger,mapped,high,False
+zjazdowa,Warzywa importowane,Ogórek,\N,"1,00 Kg",cucumber,mapped,high,False
+zjazdowa,Warzywa importowane,Papryka Chili,\N,"1,00 Kg",pepper_chili,mapped,high,False
+zjazdowa,Warzywa importowane,Papryka Czerwona,\N,"1,00 Kg",pepper_red,mapped,high,False
+zjazdowa,Warzywa importowane,Papryka żółta,\N,"1,00 Kg",pepper_yellow,mapped,high,False
+zjazdowa,Warzywa importowane,Pomidor Cherry Hiszpania,\N,"250,00 g",tomato_cherry,mapped,high,False
+zjazdowa,Warzywa importowane,Pomidor Cherry gałązka,\N,"1,00 Kg",tomato_cherry_vine,mapped,high,False
+zjazdowa,Warzywa importowane,Pomidor Jajko,\N,"1,00 Kg",tomato_egg,mapped,high,False
+zjazdowa,Warzywa importowane,Rukola,\N,"100,00 g",rocket,mapped,high,False
+zjazdowa,Warzywa importowane,Sałata Rzymska,\N,"1,00 szt.",lettuce_romaine,mapped,high,False
+zjazdowa,Warzywa importowane,Sałata mix,\N,"150,00 g",lettuce_mix,mapped,medium,True
+zjazdowa,Warzywa importowane,Seler naciowy,\N,"1,00 szt.",celery_stalk,mapped,high,False
+zjazdowa,Warzywa krajowe,Brokuł,\N,"1,00 szt.",broccoli,mapped,high,False
+zjazdowa,Warzywa krajowe,Brukselka,\N,"1,00 Kg",brussels_sprout,mapped,high,False
+zjazdowa,Warzywa krajowe,Burak,\N,"10,00 Kg",beetroot,mapped,high,False
+zjazdowa,Warzywa krajowe,Cebula czerwona,\N,"5,00 Kg",onion_red,mapped,high,False
+zjazdowa,Warzywa krajowe,Cebula dymka ze szczypiorem,\N,"10,00 szt.",spring_onion,mapped,high,False
+zjazdowa,Warzywa krajowe,Cebula szalotka,\N,"5,00 Kg",shallot,mapped,high,False
+zjazdowa,Warzywa krajowe,Cebula z łuską,\N,"15,00 Kg",onion_unpeeled,mapped,high,False
+zjazdowa,Warzywa krajowe,Chrzan,\N,"5,00 Kg",horseradish,mapped,high,False
+zjazdowa,Warzywa krajowe,Czosnek,\N,"1,00 szt.",garlic,mapped,high,False
+zjazdowa,Warzywa krajowe,Dynia,\N,"1,00 Kg",pumpkin,mapped,high,False
+zjazdowa,Warzywa krajowe,Kalafior,\N,"1,00 szt.",cauliflower,mapped,high,False
+zjazdowa,Warzywa krajowe,Kalarepa,\N,"10,00 szt.",kohlrabi,mapped,high,False
+zjazdowa,Warzywa krajowe,Kapusta czerwona,\N,"10,00 Kg",cabbage_red,mapped,high,False
+zjazdowa,Warzywa krajowe,Kapusta kiszona,\N,"1,00 Kg",cabbage_fermented,mapped,high,False
+zjazdowa,Warzywa krajowe,Kapusta pekińska,\N,"5,00 Kg",cabbage_chinese,mapped,high,False
+zjazdowa,Warzywa krajowe,Kapusta szatkowana,\N,"10,00 Kg",cabbage_shredded,mapped,high,False
+zjazdowa,Warzywa krajowe,Kapusta worek,\N,"20,00 Kg",cabbage,mapped,high,False
+zjazdowa,Warzywa krajowe,Kapusta włoska,\N,"1,00 szt.",cabbage_savoy,mapped,high,False
+zjazdowa,Warzywa krajowe,Koper,\N,"10,00 szt.",dill,mapped,high,False
+zjazdowa,Warzywa krajowe,Kukurydza,\N,"1,00 szt.",sweetcorn,mapped,high,False
+zjazdowa,Warzywa krajowe,Marchew,\N,"10,00 Kg",carrot,mapped,high,False
+zjazdowa,Warzywa krajowe,Nać Pietruszki,\N,"10,00 szt.",parsley_leaves,mapped,high,False
+zjazdowa,Warzywa krajowe,Ogórek,\N,"1,00 Kg",cucumber,mapped,high,False
+zjazdowa,Warzywa krajowe,Ogórek kiszony,\N,"1,00 Kg",cucumber_fermented,mapped,high,False
+zjazdowa,Warzywa krajowe,Ogórek małosolny,\N,"1,00 Kg",cucumber_lightly_salted,mapped,high,False
+zjazdowa,Warzywa krajowe,Pieczarka,\N,"3,00 Kg",button_mushroom,mapped,high,False
+zjazdowa,Warzywa krajowe,Pietruszka,\N,"5,00 Kg",parsley_root,mapped,high,False
+zjazdowa,Warzywa krajowe,Pomidor,\N,"6,00 Kg",tomato,mapped,high,False
+zjazdowa,Warzywa krajowe,Pomidor malinowy,\N,"6,00 Kg",tomato_raspberry,mapped,high,False
+zjazdowa,Warzywa krajowe,Por,\N,"10,00 szt.",leek,mapped,high,False
+zjazdowa,Warzywa krajowe,Rzodkiewka,\N,"1,00 szt.",radish,mapped,high,False
+zjazdowa,Warzywa krajowe,Sałata,\N,"1,00 szt.",lettuce,mapped,high,False
+zjazdowa,Warzywa krajowe,Sałata lodowa,\N,"1,00 szt.",lettuce_iceberg,mapped,high,False
+zjazdowa,Warzywa krajowe,Seler,\N,"5,00 Kg",celeriac,mapped,high,False
+zjazdowa,Warzywa krajowe,Szczypiorek,\N,"10,00 szt.",chives_unspecified,mapped,medium,True
+zjazdowa,Warzywa krajowe,Włoszczyzna,\N,"10,00 szt.",soup_vegetables,mapped,medium,True
+zjazdowa,Warzywa krajowe,Ziemniak,\N,"15,00 Kg",potato,mapped,high,False
+zjazdowa,Warzywa krajowe,kapusta,\N,"1,00 szt.",cabbage,mapped,high,False
+zjazdowa,Zioła,Bazylia mała,\N,"1,00 szt.",herb_basil_small,mapped,high,False
+zjazdowa,Zioła,Kolendra mała,\N,"1,00 szt.",herb_coriander_small,mapped,high,False
+zjazdowa,Zioła,Liść laurowy,\N,"1,00 szt.",bay_leaf,mapped,high,False
+zjazdowa,Zioła,Lubczyk mały,\N,"1,00 szt.",herb_lovage_small,mapped,high,False
+zjazdowa,Zioła,Melisa mała,\N,"1,00 szt.",herb_lemon_balm_small,mapped,high,False
+zjazdowa,Zioła,Mięta duża,\N,"1,00 szt.",herb_mint_large,mapped,high,False
+zjazdowa,Zioła,Mięta mała,\N,"1,00 szt.",herb_mint_small,mapped,high,False
+zjazdowa,Zioła,Oregano małe,\N,"1,00 szt.",herb_oregano_small,mapped,high,False
+zjazdowa,Zioła,Rozmaryn duży,\N,"1,00 szt.",herb_rosemary_large,mapped,high,False
+zjazdowa,Zioła,Rozmaryn mały,\N,"1,00 szt.",herb_rosemary_small,mapped,high,False
+zjazdowa,Zioła,Szczypiorek mały,\N,"1,00 szt.",herb_chives_small,mapped,high,False
+zjazdowa,Zioła,Tymianek duży,\N,"1,00 szt.",herb_thyme_large,mapped,high,False
+zjazdowa,Zioła,Tymianek mały,\N,"1,00 szt.",herb_thyme_small,mapped,high,False
