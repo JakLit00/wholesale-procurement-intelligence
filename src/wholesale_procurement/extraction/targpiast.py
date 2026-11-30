@@ -75,6 +75,7 @@ def split_price_range(
 ) -> tuple[str | None, str | None]:
     match = PRICE_RANGE_PATTERN.fullmatch(price_range_raw.strip())
 
+    # Unrecognized cells remain in price_range_raw for later classification.
     if match is None:
         return None, None
 
@@ -156,6 +157,7 @@ def build_extracted_dataframe(
 
     records = parse_product_rows(html)
 
+    # A date alone cannot distinguish multiple releases on the same day.
     publication_id = f"{MARKET_CODE}:{source_publication_id}"
     content_hash = calculate_content_hash(records)
 

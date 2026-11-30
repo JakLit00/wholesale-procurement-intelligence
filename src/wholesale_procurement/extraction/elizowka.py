@@ -139,6 +139,7 @@ def parse_product_rows(html: bytes) -> list[dict[str, str]]:
 
             values = [cell.get_text(strip=True) for cell in cells]
 
+            # Source averages and changes are excluded; the midpoint is derived later.
             records.append(
                 {
                     "category_raw": category,

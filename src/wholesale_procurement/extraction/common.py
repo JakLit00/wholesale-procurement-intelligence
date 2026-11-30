@@ -58,6 +58,7 @@ def calculate_records_hash(
     records: list[dict[str, str]],
     columns: tuple[str, ...],
 ) -> str:
+    # Ignore row order, but retain duplicate rows so multiplicity affects the hash.
     sorted_records = sorted(
         tuple(record[column] for column in columns)
         for record in records

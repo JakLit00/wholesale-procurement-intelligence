@@ -41,6 +41,7 @@ def sample_html() -> bytes:
         ("", (None, None)),
         ("5,00", (None, None)),
         ("brak", (None, None)),
+        # Extraction preserves reversed bounds for the standardization stage to reject.
         ("15,00-10,00", ("15,00", "10,00")),
     ],
 )
