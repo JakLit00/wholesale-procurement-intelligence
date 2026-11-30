@@ -5,6 +5,9 @@ import pandas as pd
 
 from wholesale_procurement.extraction import elizowka, wgro, zjazdowa
 from wholesale_procurement.extraction.targpiast_browser import load_snapshot
+from wholesale_procurement.standardization.source_records import (
+    align_source_records,
+)
 
 RAW_DIRECTORY = Path("data/raw")
 OUTPUT_DIRECTORY = Path("data/profiling")
@@ -13,32 +16,6 @@ HTTP_EXTRACTORS = {
     "zjazdowa": zjazdowa.build_extracted_dataframe,
     "wgro": wgro.build_extracted_dataframe,
     "elizowka": elizowka.build_extracted_dataframe,
-}
-
-COMMON_COLUMNS = [
-    "market_code",
-    "source_url",
-    "publication_id",
-    "publication_date",
-    "publication_time",
-    "extracted_at",
-    "content_hash",
-    "category_raw",
-    "product_name_raw",
-    "origin_raw",
-    "packaging_raw",
-    "price_range_raw",
-    "min_price_raw",
-    "max_price_raw",
-    "source_snapshot",
-]
-
-REQUIRED_COLUMNS = set(COMMON_COLUMNS) - {
-    "publication_time",
-    "price_range_raw",
-    "origin_raw",
-    "category_raw",
-    "source_snapshot",
 }
 
 PRODUCT_COLUMNS = [
@@ -69,23 +46,11 @@ def read_snapshot(
             extracted_at=extracted_at,
         )
 
-    if df.empty:
-        raise ValueError(f"Empty snapshot: {path}")
-
-    missing_columns = REQUIRED_COLUMNS - set(df.columns)
-
-    if missing_columns:
-        raise ValueError(
-            f"Missing required columns in {path}: {missing_columns}"
-        )
-
-    if not df["market_code"].eq(market_code).all():
-        raise ValueError(f"Unexpected market code in {path}")
-
-    df["source_snapshot"] = path.as_posix()
-
-    return df.reindex(columns=COMMON_COLUMNS)
-
+    return align_source_records(
+        df=df,
+        market_code=market_code,
+        source_snapshot=path.as_posix(),
+    )
 
 def collect_snapshots() -> tuple[pd.DataFrame, pd.DataFrame]:
     selected_snapshots = {}
