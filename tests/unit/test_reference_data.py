@@ -82,12 +82,10 @@ def reference_directory(tmp_path: Path) -> Path:
     )
 
     product_mapping = keys.assign(
-        canonical_product_code=[
-            "apple",
-            "basil",
-            "pumpkin_seed",
-            pd.NA,
-        ],
+        canonical_product_code=pd.Series(
+            ["apple", "basil", "pumpkin_seed", pd.NA],
+            dtype="string",
+        ),
         mapping_status=[
             "mapped",
             "mapped",
@@ -111,7 +109,10 @@ def reference_directory(tmp_path: Path) -> Path:
     unit_mapping = keys.assign(
         standard_unit=["kg", "piece", "kg", "kg"],
         quantity_in_standard_unit=["1", "1", "5", "1"],
-        price_basis_quantity=["1", pd.NA, "1", "1"],
+        price_basis_quantity=pd.Series(
+            ["1", pd.NA, "1", "1"],
+            dtype="string",
+        ),
         price_basis=[
             "quoted_quantity",
             "unknown",
@@ -124,12 +125,15 @@ def reference_directory(tmp_path: Path) -> Path:
             "manual_override",
             "mapped",
         ],
-        unit_mapping_reason=[
-            pd.NA,
-            "Unknown sale unit.",
-            "Unconfirmed price per kg assumption.",
-            pd.NA,
-        ],
+        unit_mapping_reason=pd.Series(
+            [
+                pd.NA,
+                "Unknown sale unit.",
+                "Unconfirmed price per kg assumption.",
+                pd.NA,
+            ],
+            dtype="string",
+        ),
     )
 
     origin_mapping = keys.assign(
@@ -139,12 +143,10 @@ def reference_directory(tmp_path: Path) -> Path:
             "imported",
             "ambiguous",
         ],
-        country_code=[
-            "PL",
-            pd.NA,
-            pd.NA,
-            pd.NA,
-        ],
+        country_code=pd.Series(
+            ["PL", pd.NA, pd.NA, pd.NA],
+            dtype="string",
+        ),
     )
 
     files = {
