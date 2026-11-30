@@ -104,6 +104,7 @@ def get_completed_publications(
             f"{publication_date} {publication_time}"
         )
 
+        # Include the timestamp so revised publication metadata is fetched again.
         completed.add(
             (publication_id, publication_datetime)
         )
@@ -143,6 +144,7 @@ def run_backfill(
 
     completed = get_completed_publications(output_directory)
 
+    # Resume skips known ID/time pairs; it does not check them for content revisions.
     pending = [
         (publication_id, publication_datetime)
         for publication_id, publication_datetime in publications

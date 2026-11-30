@@ -102,6 +102,7 @@ def parse_product_rows(html: bytes) -> list[dict[str, str]]:
                 "Unexpected number of columns in WGRO product row."
             )
 
+        # Only the current bounds are used, not source averages or comparison columns.
         values = [
             cell.get_text(strip=True)
             for cell in cells[:5]

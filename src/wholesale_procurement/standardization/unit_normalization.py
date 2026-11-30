@@ -138,6 +138,7 @@ def normalize_units(
         elif basis_quantity is None:
             conversion_status = "unit_unresolved"
         else:
+            # Use the quoted price basis, which may differ from the package size.
             standard_prices.append(
                 (
                     convert_price(minimum, basis_quantity),

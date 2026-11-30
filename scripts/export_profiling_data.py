@@ -75,6 +75,7 @@ def collect_snapshots() -> tuple[pd.DataFrame, pd.DataFrame]:
             publication_date = str(df["publication_date"].iloc[0])
             publication_time = str(df["publication_time"].iloc[0])
 
+            # Publication metadata can change without changing the product-content hash.
             version_key = (
                 publication_id,
                 publication_date,
@@ -82,6 +83,7 @@ def collect_snapshots() -> tuple[pd.DataFrame, pd.DataFrame]:
                 content_hash,
             )
 
+            # Timestamp-sorted paths retain the latest capture of each identical version.
             selected_snapshots[version_key] = df
 
             inventory.append(
@@ -117,6 +119,7 @@ def build_product_profile(df: pd.DataFrame) -> pd.DataFrame:
     profile = (
         df.groupby(
             PRODUCT_COLUMNS,
+            # Missing category or origin is part of the source key, not a reason to drop it.
             dropna=False,
         )
         .agg(

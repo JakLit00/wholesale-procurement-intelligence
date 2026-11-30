@@ -76,6 +76,7 @@ def read_reference_csv(
     path: Path,
     expected_columns: list[str],
 ) -> pd.DataFrame:
+    # Empty strings and source markers must remain distinct from the explicit NULL token.
     df = pd.read_csv(
         path,
         dtype="string",
@@ -240,6 +241,7 @@ def validate_unit_mapping(mapping: pd.DataFrame) -> None:
             package_quantity_raw
         )
 
+        # A known package size does not establish the quantity to which the price applies.
         if status == "conditional":
             if (
                 pd.notna(basis_quantity_raw)
@@ -263,6 +265,7 @@ def validate_unit_mapping(mapping: pd.DataFrame) -> None:
             ):
                 raise ValueError("Inconsistent mapped price basis.")
 
+        # An override changes the price basis while preserving the stated package size.
         if status == "manual_override":
             if (
                 price_basis != "per_kg"

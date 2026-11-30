@@ -219,6 +219,7 @@ def test_convert_standard_prices(
 
 
 def test_manual_price_basis_override(reference):
+    # The per-kg basis is an explicit assumption, not a confirmed source fact.
     source = build_record(
         "Pumpkin seeds",
         "5 kg.",

@@ -66,6 +66,7 @@ def test_reject_missing_html(snapshot_path):
 
 def test_reject_modified_html(snapshot_path):
     html = snapshot_path.read_bytes()
+    # Byte integrity must detect edits even when extracted prices remain unchanged.
     snapshot_path.write_bytes(html + b"<!-- modified -->")
 
     with pytest.raises(ValueError, match="integrity check failed"):

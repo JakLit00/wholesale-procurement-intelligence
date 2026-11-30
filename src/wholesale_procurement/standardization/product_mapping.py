@@ -13,6 +13,7 @@ INFORMATION_ROW_PATTERN = (
 
 
 def identify_information_rows(df: pd.DataFrame) -> pd.Series:
+    # Missing prices alone do not make a row informational; require the full known shape.
     return (
         df["market_code"].eq("targpiast")
         & df["category_raw"].isna()
@@ -43,6 +44,7 @@ def map_products(
     )
 
     unmatched = result["_product_match"].eq("left_only")
+    # Explicit reference mappings take precedence over the fallback scope rule.
     information_rows = unmatched & identify_information_rows(result)
 
     result["mapping_source"] = pd.Series(

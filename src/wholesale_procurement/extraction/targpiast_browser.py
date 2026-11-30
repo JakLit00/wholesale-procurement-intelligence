@@ -104,6 +104,7 @@ def select_publication(
 
     Select(dropdown).select_by_value(source_publication_id)
 
+    # Different releases can have identical prices; wait for DOM replacement.
     wait.until(EC.staleness_of(old_table))
 
     wait.until(
@@ -227,6 +228,7 @@ def load_snapshot(html_path: Path) -> pd.DataFrame:
     if len(html) > MAX_HTML_BYTES:
         raise ValueError("HTML snapshot exceeds the size limit.")
 
+    # This checks the saved HTML bytes, not just the extracted product content.
     actual_hash = hashlib.sha256(html).hexdigest()
 
     if actual_hash != metadata["html_sha256"]:
@@ -270,6 +272,7 @@ def extract_publication(
         )
     )
 
+    # Check both sides of capture to avoid pairing HTML with another release.
     if get_selected_publication(driver) != expected_publication:
         raise ValueError("Publication changed before HTML capture.")
 

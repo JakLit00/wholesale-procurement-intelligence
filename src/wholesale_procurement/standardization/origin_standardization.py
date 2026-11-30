@@ -40,6 +40,7 @@ def standardize_origins(
         dtype="string",
     )
 
+    # Without an exact reference match, do not infer origin from the product name.
     result.loc[unmatched, "origin_status"] = "unknown"
     result.loc[unmatched, "country_code"] = pd.NA
     result.loc[unmatched, "origin_mapping_source"] = "not_found"

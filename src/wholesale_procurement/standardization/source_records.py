@@ -178,6 +178,7 @@ def align_source_records(
             )
             continue
 
+        # Numeric coercion would lose the original source price representation.
         values = result[column].dropna()
 
         if not all(isinstance(value, str) for value in values):
@@ -185,6 +186,7 @@ def align_source_records(
 
         result[column] = result[column].astype("string")
 
+    # Date-only publications must not acquire an invented midnight timestamp.
     if "publication_time" not in result.columns:
         result["publication_time"] = pd.Series(
             pd.NA,

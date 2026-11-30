@@ -100,9 +100,11 @@ def validate_price_range(
     if minimum == 0 or maximum == 0:
         return invalid_price("zero_price")
 
+    # Swapping the bounds would silently invent a correction to the source.
     if minimum > maximum:
         return invalid_price("reversed_price_range")
 
+    # This reference midpoint is not a source-reported or transaction-weighted average.
     midpoint = (minimum + maximum) / Decimal("2")
 
     return PriceResult(
@@ -198,6 +200,7 @@ def parse_source_price(
             None,
         )
 
+    # Extraction only splits ranges; the original cell also allows single-price quotes.
     if market_code == "targpiast":
         return parse_targpiast_price(price_range_raw)
 
