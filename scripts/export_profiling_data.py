@@ -74,16 +74,19 @@ def collect_snapshots() -> tuple[pd.DataFrame, pd.DataFrame]:
             content_hash = str(df["content_hash"].iloc[0])
             publication_date = str(df["publication_date"].iloc[0])
             publication_time = str(df["publication_time"].iloc[0])
+            source_url = str(df["source_url"].iloc[0])
 
-            # Publication metadata can change without changing the product-content hash.
+            # Metadata revisions are independent of product-content changes.
             version_key = (
+                market_code,
                 publication_id,
                 publication_date,
                 publication_time,
+                source_url,
                 content_hash,
             )
 
-            # Timestamp-sorted paths retain the latest capture of each identical version.
+            # Retain the latest capture of each content and metadata combination.
             selected_snapshots[version_key] = df
 
             inventory.append(
@@ -92,6 +95,7 @@ def collect_snapshots() -> tuple[pd.DataFrame, pd.DataFrame]:
                     "publication_id": publication_id,
                     "publication_date": df["publication_date"].iloc[0],
                     "publication_time": df["publication_time"].iloc[0],
+                    "source_url": source_url,
                     "extracted_at": df["extracted_at"].iloc[0],
                     "content_hash": content_hash,
                     "source_snapshot": path.as_posix(),
@@ -113,7 +117,6 @@ def collect_snapshots() -> tuple[pd.DataFrame, pd.DataFrame]:
     )
 
     return combined, inventory_df
-
 
 def build_product_profile(df: pd.DataFrame) -> pd.DataFrame:
     profile = (
