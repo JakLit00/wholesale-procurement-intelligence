@@ -1,7 +1,9 @@
 import hashlib
 import json
+import os
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 from selenium.webdriver.common.by import By
@@ -122,6 +124,18 @@ def select_publication(
     return expected_publication
 
 
+def write_snapshot_file(
+    path: Path,
+    content: bytes,
+) -> None:
+    with path.open("xb") as file:
+        file.write(content)
+
+        # Flush staged content before making the file visible to readers.
+        file.flush()
+        os.fsync(file.fileno())
+
+
 def save_snapshot(
     html: bytes,
     extracted_at: datetime,
@@ -147,6 +161,10 @@ def save_snapshot(
     html_path = output_directory / f"{timestamp}.html"
     metadata_path = output_directory / f"{timestamp}.json"
 
+    for path in (html_path, metadata_path):
+        if path.exists():
+            raise FileExistsError(f"Snapshot file already exists: {path}")
+
     metadata = {
         "market_code": MARKET_CODE,
         "source_url": SOURCE_URL,
@@ -156,18 +174,38 @@ def save_snapshot(
         "html_sha256": hashlib.sha256(html).hexdigest(),
     }
 
-    with html_path.open("xb") as file:
-        file.write(html)
+    metadata_bytes = json.dumps(
+        metadata,
+        ensure_ascii=False,
+        indent=4,
+    ).encode("utf-8")
 
-    with metadata_path.open("x", encoding="utf-8") as file:
-        json.dump(
-            metadata,
-            file,
-            ensure_ascii=False,
-            indent=4,
-        )
+    # Stage both files on the same filesystem as their final destinations.
+    with TemporaryDirectory(
+        prefix=".snapshot-",
+        dir=output_directory,
+    ) as temporary_directory:
+        staging_directory = Path(temporary_directory)
+
+        staged_html = staging_directory / html_path.name
+        staged_metadata = staging_directory / metadata_path.name
+
+        write_snapshot_file(staged_html, html)
+        write_snapshot_file(staged_metadata, metadata_bytes)
+
+        # Hard links publish complete files without replacing existing snapshots.
+        os.link(staged_metadata, metadata_path)
+
+        try:
+            # HTML is published last because readers discover snapshots by HTML files.
+            os.link(staged_html, html_path)
+        except OSError:
+            # Roll back only metadata created by this invocation.
+            metadata_path.unlink()
+            raise
 
     return html_path
+
 
 def load_snapshot(html_path: Path) -> pd.DataFrame:
     metadata_path = html_path.with_suffix(".json")
@@ -240,6 +278,7 @@ def load_snapshot(html_path: Path) -> pd.DataFrame:
         source_publication_id=metadata["source_publication_id"],
         publication_datetime_raw=metadata["publication_datetime_raw"],
     )
+
 
 def extract_publication(
     driver: WebDriver,
