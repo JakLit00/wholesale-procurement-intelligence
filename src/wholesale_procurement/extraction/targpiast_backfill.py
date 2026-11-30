@@ -94,6 +94,7 @@ def get_completed_publications(
                 html_path.name,
                 error,
             )
+
             continue
 
         publication_id = str(df["publication_id"].iloc[0])
@@ -118,12 +119,19 @@ def run_backfill(
     start_date: date,
     end_date: date,
     limit: int | None = None,
+    *,
+    refresh: bool = False,
 ) -> int:
     if start_date > end_date:
         raise ValueError("Start date cannot be later than end date.")
 
     if limit is not None and limit <= 0:
         raise ValueError("Backfill limit must be positive.")
+
+    logger.info(
+        "Backfill mode: %s",
+        "refresh" if refresh else "resume",
+    )
 
     open_price_page(driver)
 
@@ -142,23 +150,34 @@ def run_backfill(
         logger.warning("No publications found in the requested date range.")
         return 0
 
-    completed = get_completed_publications(output_directory)
-
-    # Resume skips known ID/time pairs; it does not check them for content revisions.
-    pending = [
-        (publication_id, publication_datetime)
-        for publication_id, publication_datetime in publications
-        if (
-            f"{MARKET_CODE}:{publication_id}",
-            publication_datetime,
-        ) not in completed
-    ]
-
     logger.info("Archive publications: %s", len(publications))
-    logger.info(
-        "Already completed: %s",
-        len(publications) - len(pending),
-    )
+
+    if refresh:
+        # Known ID/time pairs may contain revised prices.
+        pending = publications
+
+        logger.info(
+            "Previously completed publications are eligible for refresh."
+        )
+
+    else:
+        completed = get_completed_publications(output_directory)
+
+        # Resume avoids downloading previously captured ID/time pairs.
+        pending = [
+            (publication_id, publication_datetime)
+            for publication_id, publication_datetime in publications
+            if (
+                f"{MARKET_CODE}:{publication_id}",
+                publication_datetime,
+            ) not in completed
+        ]
+
+        logger.info(
+            "Already completed: %s",
+            len(publications) - len(pending),
+        )
+
     logger.info("Pending publications: %s", len(pending))
 
     if limit is not None:

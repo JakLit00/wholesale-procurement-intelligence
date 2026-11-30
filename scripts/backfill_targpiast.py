@@ -41,6 +41,12 @@ def main() -> None:
         help="Run Chrome without a visible browser window.",
     )
 
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Download previously captured publications to detect corrections.",
+    )
+
     args = parser.parse_args()
 
     if args.start_date > args.end_date:
@@ -69,6 +75,7 @@ def main() -> None:
             start_date=args.start_date,
             end_date=args.end_date,
             limit=args.limit,
+            refresh=args.refresh,
         )
 
 
