@@ -1,16 +1,10 @@
 import argparse
 import logging
 from datetime import date
-from pathlib import Path
 
-from wholesale_procurement.extraction.targpiast_backfill import (
-    run_backfill,
+from wholesale_procurement.extraction.targpiast_capture import (
+    capture_targpiast,
 )
-from wholesale_procurement.extraction.webdriver_factory import (
-    create_webdriver,
-)
-
-RAW_DIRECTORY = Path("data/raw/targpiast")
 
 
 def main() -> None:
@@ -61,17 +55,13 @@ def main() -> None:
         format="%(asctime)s | %(levelname)s | %(message)s",
     )
 
-    logging.info("Headless mode: %s", args.headless)
-
-    with create_webdriver(headless=args.headless) as driver:
-        run_backfill(
-            driver=driver,
-            output_directory=RAW_DIRECTORY,
-            start_date=args.start_date,
-            end_date=args.end_date,
-            limit=args.limit,
-            refresh=args.refresh,
-        )
+    capture_targpiast(
+        start_date=args.start_date,
+        end_date=args.end_date,
+        limit=args.limit,
+        headless=args.headless,
+        refresh=args.refresh,
+    )
 
 
 if __name__ == "__main__":
