@@ -1,6 +1,6 @@
 import logging
 from contextlib import chdir
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import TypedDict
 from zoneinfo import ZoneInfo
@@ -30,13 +30,13 @@ class RunConfig(TypedDict):
     dag_id="wholesale_procurement_pipeline",
     description="Extract, validate and publish wholesale market price data.",
     start_date=pendulum.datetime(2026, 12, 1, tz="Europe/Warsaw"),
-    schedule=None,
+    schedule="0 18 * * *",
     catchup=False,
     max_active_runs=1,
     max_active_tasks=4,
     params={
         "offline": Param(
-            True,
+            False,
             type="boolean",
             description="Process existing snapshots without network extraction.",
         ),
@@ -52,7 +52,11 @@ class RunConfig(TypedDict):
 )
 def wholesale_procurement_pipeline():
 
-    @task(multiple_outputs=False)
+    @task(
+        multiple_outputs=False,
+        retries=0,
+        execution_timeout=timedelta(minutes=1),
+    )
     def initialize_run() -> RunConfig:
         context = get_current_context()
         params = context["params"]
@@ -82,7 +86,12 @@ def wholesale_procurement_pipeline():
 
         return config
 
-    @task(multiple_outputs=False)
+    @task(
+        multiple_outputs=False,
+        retries=2,
+        retry_delay=timedelta(seconds=30),
+        execution_timeout=timedelta(minutes=2),
+    )
     def extract_http(
         market_code: str,
         config: RunConfig,
@@ -111,7 +120,12 @@ def wholesale_procurement_pipeline():
             "snapshot": path.as_posix(),
         }
 
-    @task(multiple_outputs=False)
+    @task(
+        multiple_outputs=False,
+        retries=2,
+        retry_delay=timedelta(minutes=1),
+        execution_timeout=timedelta(minutes=10),
+    )
     def extract_targpiast(
         config: RunConfig,
     ) -> dict[str, str | int]:
@@ -140,7 +154,11 @@ def wholesale_procurement_pipeline():
             "snapshots": downloaded_count,
         }
 
-    @task(multiple_outputs=False)
+    @task(
+        multiple_outputs=False,
+        retries=0,
+        execution_timeout=timedelta(minutes=5),
+    )
     def process_and_publish(
         extractions: list[dict[str, str | int]],
     ) -> dict[str, str | int | bool]:
@@ -181,7 +199,10 @@ def wholesale_procurement_pipeline():
             "output_directory": publication.directory.as_posix(),
         }
 
-    @task
+    @task(
+        retries=0,
+        execution_timeout=timedelta(minutes=1),
+    )
     def summarize_run(
         summary: dict[str, str | int | bool],
     ) -> None:
