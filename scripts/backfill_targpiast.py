@@ -3,10 +3,11 @@ import logging
 from datetime import date
 from pathlib import Path
 
-from selenium import webdriver
-
 from wholesale_procurement.extraction.targpiast_backfill import (
     run_backfill,
+)
+from wholesale_procurement.extraction.webdriver_factory import (
+    create_webdriver,
 )
 
 RAW_DIRECTORY = Path("data/raw/targpiast")
@@ -60,15 +61,9 @@ def main() -> None:
         format="%(asctime)s | %(levelname)s | %(message)s",
     )
 
-    options = webdriver.ChromeOptions()
-    options.add_argument("--window-size=1280,900")
-
-    if args.headless:
-        options.add_argument("--headless")
-
     logging.info("Headless mode: %s", args.headless)
 
-    with webdriver.Chrome(options=options) as driver:
+    with create_webdriver(headless=args.headless) as driver:
         run_backfill(
             driver=driver,
             output_directory=RAW_DIRECTORY,
