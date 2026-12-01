@@ -73,6 +73,10 @@ services:
   airflow-scheduler:
     <<: *airflow-common
     command: ["airflow", "scheduler"]
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./airflow/logs:/opt/airflow/logs
+      - ./data:/opt/airflow/project/data
     depends_on:
       airflow-api-server:
         condition: service_healthy
