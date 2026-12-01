@@ -1,0 +1,224 @@
+import logging
+from contextlib import chdir
+from datetime import date, datetime
+from pathlib import Path
+from typing import TypedDict
+from zoneinfo import ZoneInfo
+
+import pendulum
+from airflow.sdk import Param, dag, get_current_context, task
+
+logger = logging.getLogger(__name__)
+
+PROJECT_ROOT = Path("/opt/airflow/project")
+
+MARKETS = (
+    "zjazdowa",
+    "wgro",
+    "elizowka",
+    "targpiast",
+)
+
+
+class RunConfig(TypedDict):
+    offline: bool
+    lookback_days: int
+    as_of_date: str
+
+
+@dag(
+    dag_id="wholesale_procurement_pipeline",
+    description="Extract, validate and publish wholesale market price data.",
+    start_date=pendulum.datetime(2026, 12, 1, tz="Europe/Warsaw"),
+    schedule=None,
+    catchup=False,
+    max_active_runs=1,
+    max_active_tasks=4,
+    params={
+        "offline": Param(
+            True,
+            type="boolean",
+            description="Process existing snapshots without network extraction.",
+        ),
+        "lookback_days": Param(
+            7,
+            type="integer",
+            minimum=0,
+            maximum=30,
+            description="Number of previous days to refresh for Targpiast.",
+        ),
+    },
+    tags=["procurement", "wholesale", "data-pipeline"],
+)
+def wholesale_procurement_pipeline():
+
+    @task(multiple_outputs=False)
+    def initialize_run() -> RunConfig:
+        context = get_current_context()
+        params = context["params"]
+
+        for market_code in MARKETS:
+            directory = PROJECT_ROOT / "data" / "raw" / market_code
+
+            if not directory.is_dir():
+                raise FileNotFoundError(
+                    f"Missing raw directory: {directory}"
+                )
+
+            if not any(directory.glob("*.html")):
+                raise ValueError(
+                    f"No existing snapshots for {market_code}."
+                )
+
+        config: RunConfig = {
+            "offline": params["offline"],
+            "lookback_days": params["lookback_days"],
+            "as_of_date": datetime.now(
+                ZoneInfo("Europe/Warsaw")
+            ).date().isoformat(),
+        }
+
+        logger.info("Run configuration: %s", config)
+
+        return config
+
+    @task(multiple_outputs=False)
+    def extract_http(
+        market_code: str,
+        config: RunConfig,
+    ) -> dict[str, str | int]:
+        from wholesale_procurement.extraction.http_capture import (
+            capture_http_market,
+        )
+
+        if config["offline"]:
+            logger.info("Offline mode: %s extraction omitted.", market_code)
+
+            return {
+                "market_code": market_code,
+                "status": "offline",
+                "snapshots": 0,
+            }
+
+        with chdir(PROJECT_ROOT):
+            path, records = capture_http_market(market_code)
+
+        return {
+            "market_code": market_code,
+            "status": "completed",
+            "snapshots": 1,
+            "records": len(records),
+            "snapshot": path.as_posix(),
+        }
+
+    @task(multiple_outputs=False)
+    def extract_targpiast(
+        config: RunConfig,
+    ) -> dict[str, str | int]:
+        from wholesale_procurement.execution import (
+            capture_recent_targpiast,
+        )
+
+        if config["offline"]:
+            logger.info("Offline mode: Targpiast extraction omitted.")
+
+            return {
+                "market_code": "targpiast",
+                "status": "offline",
+                "snapshots": 0,
+            }
+
+        with chdir(PROJECT_ROOT):
+            downloaded_count = capture_recent_targpiast(
+                lookback_days=config["lookback_days"],
+                as_of_date=date.fromisoformat(config["as_of_date"]),
+            )
+
+        return {
+            "market_code": "targpiast",
+            "status": "completed",
+            "snapshots": downloaded_count,
+        }
+
+    @task(multiple_outputs=False)
+    def process_and_publish(
+        extractions: list[dict[str, str | int]],
+    ) -> dict[str, str | int | bool]:
+        from wholesale_procurement.execution import (
+            process_versioned_archive,
+            read_versioned_archive,
+        )
+        from wholesale_procurement.standardization.reference_data import (
+            load_reference_data,
+        )
+
+        logger.info("Extraction results: %s", extractions)
+
+        # Keep snapshot paths relative and consistent across execution environments.
+        with chdir(PROJECT_ROOT):
+            versioned = read_versioned_archive()
+
+            result = process_versioned_archive(
+                versioned=versioned,
+                reference=load_reference_data(),
+            )
+
+        prepared = result.prepared
+        publication = result.publication
+
+        return {
+            "extraction_events": len(versioned.extraction_events),
+            "publication_versions": len(versioned.publication_versions),
+            "metadata_revisions": len(versioned.metadata_revisions),
+            "source_observations": len(versioned.observations),
+            "accepted_observations": len(prepared.observations),
+            "quarantined_observations": len(prepared.quarantine),
+            "excluded_records": len(
+                prepared.quality_result.excluded_records
+            ),
+            "batch_id": publication.batch_id,
+            "batch_created": publication.created,
+            "output_directory": publication.directory.as_posix(),
+        }
+
+    @task
+    def summarize_run(
+        summary: dict[str, str | int | bool],
+    ) -> None:
+        logger.info("=== PIPELINE SUMMARY ===")
+
+        for key, value in summary.items():
+            label = key.replace("_", " ").capitalize()
+            logger.info("%s: %s", label, value)
+
+        logger.info("Pipeline completed successfully.")
+
+    config = initialize_run()
+
+    zjazdowa_result = extract_http.override(
+        task_id="extract_zjazdowa"
+    )("zjazdowa", config)
+
+    wgro_result = extract_http.override(
+        task_id="extract_wgro"
+    )("wgro", config)
+
+    elizowka_result = extract_http.override(
+        task_id="extract_elizowka"
+    )("elizowka", config)
+
+    targpiast_result = extract_targpiast(config)
+
+    summary = process_and_publish(
+        [
+            zjazdowa_result,
+            wgro_result,
+            elizowka_result,
+            targpiast_result,
+        ]
+    )
+
+    summarize_run(summary)
+
+
+wholesale_procurement_pipeline()
