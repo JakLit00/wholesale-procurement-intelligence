@@ -1,7 +1,6 @@
 import hashlib
-import subprocess
 import sys
-from datetime import UTC, date, datetime, time
+from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +8,7 @@ import pyarrow.parquet as pq
 import pytest
 
 from scripts import run_pipeline
+from wholesale_procurement import execution
 from wholesale_procurement.extraction import archive
 from wholesale_procurement.standardization.reference_data import (
     load_reference_data,
@@ -32,7 +32,7 @@ def create_snapshot(
     raw_directory: Path,
     market_code: str,
     filename: str,
-) -> None:
+) -> Path:
     directory = raw_directory / market_code
 
     directory.mkdir(
@@ -40,10 +40,14 @@ def create_snapshot(
         exist_ok=True,
     )
 
-    (directory / filename).write_text(
+    path = directory / filename
+
+    path.write_text(
         "<html></html>",
         encoding="utf-8",
     )
+
+    return path
 
 
 @pytest.fixture
@@ -54,7 +58,6 @@ def local_environment(
     reference = load_reference_data()
 
     raw_directory = tmp_path / "data" / "raw"
-    processed_directory = tmp_path / "data" / "processed"
 
     for market_code in MARKETS:
         create_snapshot(
@@ -84,7 +87,6 @@ def local_environment(
         if market_code == "targpiast":
             publication_id = "targpiast:1411"
             publication_time = time(8, 30)
-
         else:
             publication_id = (
                 f"{market_code}:{publication_date.isoformat()}"
@@ -155,6 +157,9 @@ def local_environment(
             }
         )
 
+    def unexpected_extraction(*args, **kwargs):
+        pytest.fail("Unexpected network extraction.")
+
     monkeypatch.setattr(
         archive,
         "read_snapshot",
@@ -162,9 +167,15 @@ def local_environment(
     )
 
     monkeypatch.setattr(
-        run_pipeline,
-        "collect_snapshots",
-        lambda: archive.collect_snapshots(raw_directory),
+        execution,
+        "capture_http_market",
+        unexpected_extraction,
+    )
+
+    monkeypatch.setattr(
+        execution,
+        "capture_targpiast",
+        unexpected_extraction,
     )
 
     monkeypatch.setattr(
@@ -177,12 +188,6 @@ def local_environment(
         run_pipeline,
         "PROJECT_ROOT",
         tmp_path,
-    )
-
-    monkeypatch.setattr(
-        run_pipeline,
-        "PROCESSED_DIRECTORY",
-        processed_directory,
     )
 
     monkeypatch.chdir(tmp_path)
@@ -226,15 +231,6 @@ def test_offline_pipeline_is_idempotent(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    def unexpected_extraction(*args, **kwargs):
-        pytest.fail("Offline mode attempted network extraction.")
-
-    monkeypatch.setattr(
-        run_pipeline,
-        "run_extraction_script",
-        unexpected_extraction,
-    )
-
     execute_pipeline(
         monkeypatch,
         "--offline",
@@ -302,58 +298,71 @@ def test_online_pipeline_detects_new_publication(
         local_environment
     )
 
-    raw_directory = (
-        local_environment / "data" / "raw"
-    )
-
-    script_markets = {
-        script: market
-        for market, script in run_pipeline.HTTP_SCRIPTS.items()
-    }
-
-    script_markets[
-        run_pipeline.TARGPIAST_SCRIPT
-    ] = "targpiast"
-
-    for script in script_markets:
-        path = local_environment / script
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.touch()
-
     calls: list[str] = []
 
-    def simulated_extraction(
-        script: str,
-        *arguments: str,
-    ) -> None:
-        calls.append(script)
+    def simulated_http_capture(
+        market_code: str,
+        raw_directory: Path,
+    ) -> tuple[Path, pd.DataFrame]:
+        calls.append(market_code)
 
-        if script == run_pipeline.TARGPIAST_SCRIPT:
-            assert "--headless" in arguments
-            assert "--refresh" in arguments
-            assert "--start-date" in arguments
-            assert "--end-date" in arguments
+        assert raw_directory == Path("data/raw")
 
-        create_snapshot(
+        path = create_snapshot(
             raw_directory,
-            script_markets[script],
+            market_code,
             SECOND_SNAPSHOT,
         )
 
+        return path, archive.read_snapshot(
+            market_code,
+            path,
+        )
+
+    def simulated_targpiast_capture(
+        *,
+        start_date: date,
+        end_date: date,
+        output_directory: Path,
+        headless: bool,
+        refresh: bool,
+    ) -> int:
+        calls.append("targpiast")
+
+        assert headless is True
+        assert refresh is True
+        assert end_date - start_date == timedelta(days=3)
+        assert output_directory == Path("data/raw/targpiast")
+
+        create_snapshot(
+            output_directory.parent,
+            "targpiast",
+            SECOND_SNAPSHOT,
+        )
+
+        return 1
+
     monkeypatch.setattr(
-        run_pipeline,
-        "run_extraction_script",
-        simulated_extraction,
+        execution,
+        "capture_http_market",
+        simulated_http_capture,
     )
 
-    execute_pipeline(monkeypatch)
+    monkeypatch.setattr(
+        execution,
+        "capture_targpiast",
+        simulated_targpiast_capture,
+    )
+
+    execute_pipeline(
+        monkeypatch,
+        "--lookback-days",
+        "3",
+    )
 
     output = capsys.readouterr().out
 
-    assert calls == [
-        *run_pipeline.HTTP_SCRIPTS.values(),
-        run_pipeline.TARGPIAST_SCRIPT,
-    ]
+    assert calls == list(MARKETS)
 
     assert "New extraction events: 4" in output
     assert "New publications: 1" in output
@@ -413,44 +422,43 @@ def test_extraction_failure_prevents_batch_publication(
         local_environment
     )
 
-    for script in [
-        *run_pipeline.HTTP_SCRIPTS.values(),
-        run_pipeline.TARGPIAST_SCRIPT,
-    ]:
-        path = local_environment / script
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.touch()
+    calls: list[str] = []
 
-    raw_directory = (
-        local_environment / "data" / "raw"
-    )
+    def failing_http_capture(
+        market_code: str,
+        raw_directory: Path,
+    ) -> tuple[Path, pd.DataFrame]:
+        calls.append(market_code)
 
-    def failing_extraction(
-        script: str,
-        *arguments: str,
-    ) -> None:
-        if script == run_pipeline.HTTP_SCRIPTS["zjazdowa"]:
-            create_snapshot(
+        if market_code == "zjazdowa":
+            path = create_snapshot(
                 raw_directory,
-                "zjazdowa",
+                market_code,
                 SECOND_SNAPSHOT,
             )
 
-            return
+            return path, archive.read_snapshot(
+                market_code,
+                path,
+            )
 
-        raise subprocess.CalledProcessError(
-            returncode=1,
-            cmd=script,
+        raise RuntimeError(
+            "Simulated WGRO extraction failure."
         )
 
     monkeypatch.setattr(
-        run_pipeline,
-        "run_extraction_script",
-        failing_extraction,
+        execution,
+        "capture_http_market",
+        failing_http_capture,
     )
 
-    with pytest.raises(subprocess.CalledProcessError):
+    with pytest.raises(
+        RuntimeError,
+        match="Simulated WGRO extraction failure",
+    ):
         execute_pipeline(monkeypatch)
+
+    assert calls == ["zjazdowa", "wgro"]
 
     assert get_batch_directories(
         local_environment
@@ -458,7 +466,9 @@ def test_extraction_failure_prevents_batch_publication(
 
     # Successful raw captures must survive a later extraction failure.
     assert (
-        raw_directory
+        local_environment
+        / "data"
+        / "raw"
         / "zjazdowa"
         / SECOND_SNAPSHOT
     ).is_file()
