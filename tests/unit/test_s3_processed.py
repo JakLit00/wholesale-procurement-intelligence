@@ -1,9 +1,12 @@
 import json
+from io import BytesIO
 from unittest.mock import Mock, call
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
+from botocore.exceptions import ClientError
+from botocore.response import StreamingBody
 
 from wholesale_procurement.storage import s3_publication
 from wholesale_procurement.storage.batches import (
@@ -273,3 +276,131 @@ def test_upload_failure_does_not_publish_manifest(
         )
         for invocation in uploader.call_args_list
     )
+
+def test_resume_interrupted_batch_publication(
+    processed_batch,
+):
+    output_directory, batch_id = processed_batch
+
+    batch_directory = build_batch_directory(
+        output_directory,
+        batch_id,
+    )
+
+    prefix = f"processed/batches/{batch_id}"
+    manifest_key = f"{prefix}/{MANIFEST_FILENAME}"
+
+    objects = {}
+    failed_once = False
+
+    def put_object(**kwargs):
+        nonlocal failed_once
+
+        key = kwargs["Key"]
+
+        assert kwargs["IfNoneMatch"] == "*"
+
+        if key in objects:
+            raise ClientError(
+                {
+                    "Error": {
+                        "Code": "PreconditionFailed",
+                    },
+                    "ResponseMetadata": {
+                        "HTTPStatusCode": 412,
+                    },
+                },
+                "PutObject",
+            )
+
+        if len(objects) == 2 and not failed_once:
+            failed_once = True
+
+            raise ClientError(
+                {
+                    "Error": {
+                        "Code": "ServiceUnavailable",
+                    },
+                    "ResponseMetadata": {
+                        "HTTPStatusCode": 503,
+                    },
+                },
+                "PutObject",
+            )
+
+        objects[key] = kwargs["Body"].read()
+
+        return {}
+
+    def get_object(**kwargs):
+        content = objects[kwargs["Key"]]
+
+        return {
+            "Body": StreamingBody(
+                BytesIO(content),
+                len(content),
+            ),
+            "ContentLength": len(content),
+        }
+
+    client = Mock()
+    client.put_object.side_effect = put_object
+    client.get_object.side_effect = get_object
+
+    # Interrupt the initial publication after two successful uploads.
+    with pytest.raises(
+        ClientError,
+        match="ServiceUnavailable",
+    ):
+        publish_processed_batch(
+            client,
+            "test-bucket",
+            output_directory,
+            batch_id,
+        )
+
+    assert len(objects) == 2
+    assert manifest_key not in objects
+
+    initial_objects = objects.copy()
+
+    # Resume without overwriting previously uploaded objects.
+    result = publish_processed_batch(
+        client,
+        "test-bucket",
+        output_directory,
+        batch_id,
+    )
+
+    assert result == UploadSummary(
+        uploaded=5,
+        skipped=2,
+    )
+
+    assert len(objects) == 7
+    assert list(objects)[-1] == manifest_key
+
+    for key, content in initial_objects.items():
+        assert objects[key] == content
+
+    expected_objects = {
+        f"{prefix}/{path.name}": path.read_bytes()
+        for path in batch_directory.iterdir()
+    }
+
+    assert objects == expected_objects
+
+    # Repeating a completed publication must create no new objects.
+    result = publish_processed_batch(
+        client,
+        "test-bucket",
+        output_directory,
+        batch_id,
+    )
+
+    assert result == UploadSummary(
+        uploaded=0,
+        skipped=7,
+    )
+
+    assert objects == expected_objects

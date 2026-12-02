@@ -1,6 +1,7 @@
 import base64
 import hashlib
 from io import BytesIO
+from unittest.mock import Mock, call
 
 import boto3
 import pytest
@@ -160,3 +161,80 @@ def test_missing_file(s3_client, tmp_path):
                 KEY,
                 tmp_path / "missing.html",
             )
+
+@pytest.mark.parametrize("conflicts", [1, 2])
+def test_retry_write_conflict(
+    s3_client,
+    source_file,
+    monkeypatch,
+    conflicts,
+):
+    sleeper = Mock()
+
+    monkeypatch.setattr(
+        "wholesale_procurement.storage.s3.sleep",
+        sleeper,
+    )
+
+    with Stubber(s3_client) as stubber:
+        for _ in range(conflicts):
+            stubber.add_client_error(
+                "put_object",
+                service_error_code="ConditionalRequestConflict",
+                http_status_code=409,
+                expected_params=expected_put_params(),
+            )
+
+        stubber.add_response(
+            "put_object",
+            {},
+            expected_put_params(),
+        )
+
+        assert upload_file(
+            s3_client, BUCKET, KEY, source_file
+        ) is True
+
+        stubber.assert_no_pending_responses()
+
+    assert sleeper.call_args_list == [
+        call(0.5 * (2 ** attempt))
+        for attempt in range(conflicts)
+    ]
+
+
+def test_write_conflict_attempts_exhausted(
+    s3_client,
+    source_file,
+    monkeypatch,
+):
+    sleeper = Mock()
+
+    monkeypatch.setattr(
+        "wholesale_procurement.storage.s3.sleep",
+        sleeper,
+    )
+
+    with Stubber(s3_client) as stubber:
+        for _ in range(3):
+            stubber.add_client_error(
+                "put_object",
+                service_error_code="ConditionalRequestConflict",
+                http_status_code=409,
+                expected_params=expected_put_params(),
+            )
+
+        with pytest.raises(
+            ClientError,
+            match="ConditionalRequestConflict",
+        ):
+            upload_file(
+                s3_client, BUCKET, KEY, source_file
+            )
+
+        stubber.assert_no_pending_responses()
+
+    assert sleeper.call_args_list == [
+        call(0.5),
+        call(1.0),
+    ]
