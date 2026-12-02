@@ -14,6 +14,7 @@ dependencies = [
     "selenium==4.54.0",
     "great-expectations==1.25.0",
     "pyarrow==26.0.1",
+    "boto3==1.43.117",
 ]
 
 [project.optional-dependencies]
