@@ -199,6 +199,38 @@ def wholesale_procurement_pipeline():
             "output_directory": publication.directory.as_posix(),
         }
 
+
+    @task(
+        multiple_outputs=False,
+        retries=2,
+        retry_delay=timedelta(minutes=1),
+        execution_timeout=timedelta(minutes=15),
+    )
+    def publish_to_s3(
+        summary: dict[str, str | int | bool],
+    ) -> dict[str, str | int | bool]:
+        from wholesale_procurement.execution import (
+            publish_archive_to_s3,
+        )
+
+        batch_id = summary["batch_id"]
+
+        if not isinstance(batch_id, str):
+            raise ValueError("Invalid batch ID in processing summary.")
+
+        # Keep cloud publication independent from local processing
+        # so failed uploads can be retried without rebuilding the batch.
+        with chdir(PROJECT_ROOT):
+            publication = publish_archive_to_s3(
+                batch_id=batch_id,
+            )
+
+        return {
+            **summary,
+            **publication,
+        }
+
+
     @task(
         retries=0,
         execution_timeout=timedelta(minutes=1),
@@ -239,7 +271,9 @@ def wholesale_procurement_pipeline():
         ]
     )
 
-    summarize_run(summary)
+    publication_summary = publish_to_s3(summary)
+
+    summarize_run(publication_summary)
 
 
 wholesale_procurement_pipeline()

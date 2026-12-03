@@ -1,4 +1,5 @@
 import logging
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -14,6 +15,12 @@ from wholesale_procurement.storage.layout import PROCESSED_DIRECTORY
 from wholesale_procurement.storage.observations import (
     ObservationDatasets,
     prepare_observation_datasets,
+)
+from wholesale_procurement.storage.s3 import create_s3_client
+from wholesale_procurement.storage.s3_config import load_s3_settings
+from wholesale_procurement.storage.s3_publication import (
+    publish_processed_batch,
+    publish_raw_archive,
 )
 from wholesale_procurement.versioning.pipeline import (
     VersioningResult,
@@ -131,3 +138,46 @@ def process_versioned_archive(
         prepared=prepared,
         publication=publication,
     )
+
+def publish_archive_to_s3(
+    batch_id: str,
+    raw_directory: Path = RAW_DIRECTORY,
+    output_directory: Path = PROCESSED_DIRECTORY,
+) -> dict[str, int | bool]:
+    """Publish the raw archive and the current processed batch to S3."""
+    settings = load_s3_settings()
+
+    # Local execution and CI must not require AWS credentials.
+    if not settings.enabled:
+        logger.info("S3 publication is disabled.")
+
+        return {
+            "s3_enabled": False,
+            "s3_raw_uploaded": 0,
+            "s3_raw_skipped": 0,
+            "s3_processed_uploaded": 0,
+            "s3_processed_skipped": 0,
+        }
+
+    with closing(create_s3_client(settings.region)) as client:
+        # Preserve source snapshots before publishing derived datasets.
+        raw_result = publish_raw_archive(
+            client=client,
+            bucket=settings.bucket,
+            raw_directory=raw_directory,
+        )
+
+        processed_result = publish_processed_batch(
+            client=client,
+            bucket=settings.bucket,
+            output_directory=output_directory,
+            batch_id=batch_id,
+        )
+
+    return {
+        "s3_enabled": True,
+        "s3_raw_uploaded": raw_result.uploaded,
+        "s3_raw_skipped": raw_result.skipped,
+        "s3_processed_uploaded": processed_result.uploaded,
+        "s3_processed_skipped": processed_result.skipped,
+    }
