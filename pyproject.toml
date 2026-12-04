@@ -15,12 +15,14 @@ dependencies = [
     "great-expectations==1.25.0",
     "pyarrow==26.0.1",
     "boto3==1.43.117",
+    "snowflake-connector-python==4.8.1",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
     "ruff==0.17.6",
+    "boto3[crt]==1.43.117",
 ]
 
 [tool.setuptools.packages.find]
