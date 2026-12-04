@@ -16,6 +16,8 @@ dependencies = [
     "pyarrow==26.0.1",
     "boto3==1.43.117",
     "snowflake-connector-python==4.8.1",
+    "dbt-core==1.12.8",
+    "dbt-snowflake==1.12.6",
 ]
 
 [project.optional-dependencies]
