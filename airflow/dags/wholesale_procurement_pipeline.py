@@ -230,6 +230,33 @@ def wholesale_procurement_pipeline():
             **publication,
         }
 
+    @task(
+        multiple_outputs=False,
+        retries=2,
+        retry_delay=timedelta(minutes=1),
+        execution_timeout=timedelta(minutes=15),
+    )
+    def load_to_snowflake(
+        summary: dict[str, str | int | bool],
+    ) -> dict[str, str | int | bool]:
+        from wholesale_procurement.execution import (
+            load_batch_to_snowflake,
+        )
+
+        batch_id = summary["batch_id"]
+
+        if not isinstance(batch_id, str):
+            raise ValueError("Invalid batch ID in publication summary.")
+
+        with chdir(PROJECT_ROOT):
+            loading = load_batch_to_snowflake(
+                batch_id=batch_id,
+            )
+
+        return {
+            **summary,
+            **loading,
+        }
 
     @task(
         retries=0,
@@ -273,7 +300,9 @@ def wholesale_procurement_pipeline():
 
     publication_summary = publish_to_s3(summary)
 
-    summarize_run(publication_summary)
+    loading_summary = load_to_snowflake(publication_summary)
+
+    summarize_run(loading_summary)
 
 
 wholesale_procurement_pipeline()

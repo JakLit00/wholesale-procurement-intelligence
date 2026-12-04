@@ -79,6 +79,8 @@ services:
       S3_UPLOAD_ENABLED: "${S3_UPLOAD_ENABLED:-false}"
       AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION:-eu-north-1}"
       S3_BUCKET_NAME: "${S3_BUCKET_NAME:-}"
+      SNOWFLAKE_ENABLED: "${SNOWFLAKE_ENABLED:-false}"
+      SNOWFLAKE_ACCOUNT: "${SNOWFLAKE_ACCOUNT:-}"
     volumes:
       - ./airflow/dags:/opt/airflow/dags:ro
       - ./airflow/logs:/opt/airflow/logs
