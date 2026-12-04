@@ -1,0 +1,26 @@
+wholesale_procurement:
+  target: dev
+
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: oauth_authorization_code
+      role: WHOLESALE_TRANSFORMER
+      warehouse: WHOLESALE_WH
+      database: WHOLESALE_PROCUREMENT
+      schema: DBT_DEV
+      threads: 2
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: WHOLESALE_PIPELINE_SERVICE
+      authenticator: workload_identity
+      workload_identity_provider: AWS
+      role: WHOLESALE_TRANSFORMER
+      warehouse: WHOLESALE_WH
+      database: WHOLESALE_PROCUREMENT
+      schema: STAGING
+      threads: 2

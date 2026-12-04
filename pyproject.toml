@@ -15,7 +15,10 @@ dependencies = [
     "great-expectations==1.25.0",
     "pyarrow==26.0.1",
     "boto3==1.43.117",
-    "snowflake-connector-python==4.8.1",
+    "snowflake-connector-python==5.2.0; sys_platform == 'win32'",
+    "snowflake-connector-python==4.8.1; sys_platform != 'win32'",
+    "dbt-core==1.12.8",
+    "dbt-snowflake==1.12.6",
 ]
 
 [project.optional-dependencies]
