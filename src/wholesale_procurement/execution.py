@@ -26,6 +26,10 @@ from wholesale_procurement.versioning.pipeline import (
     VersioningResult,
     build_versioned_batch,
 )
+from wholesale_procurement.warehouse.config import load_snowflake_settings
+from wholesale_procurement.warehouse.connection import create_snowflake_connection
+from wholesale_procurement.warehouse.loader import load_batch
+from wholesale_procurement.warehouse.manifest import load_published_manifest
 
 logger = logging.getLogger(__name__)
 
@@ -180,4 +184,53 @@ def publish_archive_to_s3(
         "s3_raw_skipped": raw_result.skipped,
         "s3_processed_uploaded": processed_result.uploaded,
         "s3_processed_skipped": processed_result.skipped,
+    }
+
+def load_batch_to_snowflake(
+    batch_id: str,
+    output_directory: Path = PROCESSED_DIRECTORY,
+) -> dict[str, bool]:
+    """Load a published batch into Snowflake."""
+    settings = load_snowflake_settings()
+
+    if not settings.enabled:
+        logger.info("Snowflake loading is disabled.")
+
+        return {
+            "snowflake_enabled": False,
+            "snowflake_batch_loaded": False,
+            "snowflake_batch_skipped": False,
+        }
+
+    s3_settings = load_s3_settings()
+
+    if not s3_settings.enabled:
+        raise ValueError(
+            "Snowflake loading requires S3 publication to be enabled."
+        )
+
+    with closing(create_s3_client(s3_settings.region)) as client:
+        manifest = load_published_manifest(
+            client=client,
+            bucket=s3_settings.bucket,
+            output_directory=output_directory,
+            batch_id=batch_id,
+        )
+
+    with closing(create_snowflake_connection(settings.account)) as connection:
+        loaded = load_batch(
+            connection=connection,
+            manifest=manifest,
+        )
+
+    logger.info(
+        "Snowflake loading completed: batch_id=%s, loaded=%s",
+        batch_id,
+        loaded,
+    )
+
+    return {
+        "snowflake_enabled": True,
+        "snowflake_batch_loaded": loaded,
+        "snowflake_batch_skipped": not loaded,
     }
