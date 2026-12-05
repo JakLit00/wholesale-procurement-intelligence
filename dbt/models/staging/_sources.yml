@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: landing
+    database: WHOLESALE_PROCUREMENT
+    schema: LANDING
+    tables:
+      - name: extraction_events
+      - name: metadata_revisions
+      - name: publication_versions
+      - name: observations
+      - name: quarantine
+
+  - name: ops
+    database: WHOLESALE_PROCUREMENT
+    schema: OPS
+    tables:
+      - name: active_batch
