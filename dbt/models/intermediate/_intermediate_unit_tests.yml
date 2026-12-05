@@ -1,0 +1,215 @@
+version: 2
+
+unit_tests:
+  - name: test_latest_publication_selection
+    model: int_current_publications
+    given:
+      - input: ref('stg_extraction_events')
+        rows:
+          - market_code: zjazdowa
+            publication_id: pub_1
+            publication_version_id: v1
+            metadata_revision_id: m1
+            extraction_event_id: e1
+            extracted_at: "2026-12-01 10:00:00 +00:00"
+
+          - market_code: zjazdowa
+            publication_id: pub_1
+            publication_version_id: v2
+            metadata_revision_id: m1
+            extraction_event_id: e2
+            extracted_at: "2026-12-01 12:00:00 +00:00"
+
+          - market_code: zjazdowa
+            publication_id: pub_1
+            publication_version_id: v2
+            metadata_revision_id: m2
+            extraction_event_id: e3
+            extracted_at: "2026-12-01 14:00:00 +00:00"
+
+          - market_code: zjazdowa
+            publication_id: pub_2
+            publication_version_id: v3
+            metadata_revision_id: m3
+            extraction_event_id: e4
+            extracted_at: "2026-12-02 10:00:00 +00:00"
+
+    expect:
+      rows:
+        - market_code: zjazdowa
+          publication_id: pub_1
+          publication_version_id: v2
+          metadata_revision_id: m2
+          extraction_event_id: e3
+
+        - market_code: zjazdowa
+          publication_id: pub_2
+          publication_version_id: v3
+          metadata_revision_id: m3
+          extraction_event_id: e4
+
+  - name: test_current_observation_selection
+    model: int_current_observations
+    given:
+      - input: ref('stg_observations')
+        rows:
+          - batch_id: batch_1
+            observation_id: obs_1
+            market_code: zjazdowa
+            publication_id: pub_1
+            publication_version_id: v1
+            extraction_event_id: e1
+
+          - batch_id: batch_1
+            observation_id: obs_2
+            market_code: zjazdowa
+            publication_id: pub_1
+            publication_version_id: v2
+            extraction_event_id: e2
+
+          - batch_id: batch_1
+            observation_id: obs_3
+            market_code: zjazdowa
+            publication_id: pub_1
+            publication_version_id: v2
+            extraction_event_id: e2
+
+          - batch_id: batch_1
+            observation_id: obs_4
+            market_code: zjazdowa
+            publication_id: pub_2
+            publication_version_id: v3
+            extraction_event_id: e4
+
+      - input: ref('int_current_publications')
+        rows:
+          - batch_id: batch_1
+            market_code: zjazdowa
+            publication_id: pub_1
+            publication_version_id: v2
+            metadata_revision_id: m2
+            extraction_event_id: e3
+            publication_date: "2026-12-01"
+
+          - batch_id: batch_1
+            market_code: zjazdowa
+            publication_id: pub_2
+            publication_version_id: v3
+            metadata_revision_id: m3
+            extraction_event_id: e4
+            publication_date: "2026-12-02"
+
+    expect:
+      rows:
+        - observation_id: obs_2
+          publication_version_id: v2
+          metadata_revision_id: m2
+          publication_date: "2026-12-01"
+
+        - observation_id: obs_3
+          publication_version_id: v2
+          metadata_revision_id: m2
+          publication_date: "2026-12-01"
+
+        - observation_id: obs_4
+          publication_version_id: v3
+          metadata_revision_id: m3
+          publication_date: "2026-12-02"
+
+  - name: test_price_eligibility_rules
+    model: int_price_eligibility
+    given:
+      - input: ref('int_current_observations')
+        rows:
+          - &valid_observation
+            observation_id: obs_1
+            mapping_status: mapped
+            mapping_confidence: high
+            requires_manual_review: false
+            canonical_product_code: apple
+            price_status: valid
+            conversion_status: converted
+            standard_unit: kg
+            standard_price_min_pln: 4
+            standard_price_midpoint_pln: 5
+            standard_price_max_pln: 6
+
+          - <<: *valid_observation
+            observation_id: obs_2
+            conversion_status: converted_with_override
+
+          - <<: *valid_observation
+            observation_id: obs_3
+            mapping_status: unmapped
+            canonical_product_code: null
+
+          - <<: *valid_observation
+            observation_id: obs_4
+            mapping_confidence: medium
+            requires_manual_review: true
+
+          - <<: *valid_observation
+            observation_id: obs_5
+            price_status: missing
+
+          - <<: *valid_observation
+            observation_id: obs_6
+            conversion_status: unit_unresolved
+
+          - <<: *valid_observation
+            observation_id: obs_7
+            standard_price_midpoint_pln: null
+
+          - <<: *valid_observation
+            observation_id: obs_8
+            standard_price_min_pln: 7
+
+          - <<: *valid_observation
+            observation_id: obs_9
+            standard_price_min_pln: 0
+
+          - <<: *valid_observation
+            observation_id: obs_10
+            requires_manual_review: null
+
+    expect:
+      rows:
+        - observation_id: obs_1
+          price_eligibility_status: eligible
+          is_price_eligible: true
+
+        - observation_id: obs_2
+          price_eligibility_status: eligible
+          is_price_eligible: true
+
+        - observation_id: obs_3
+          price_eligibility_status: unmapped_product
+          is_price_eligible: false
+
+        - observation_id: obs_4
+          price_eligibility_status: product_review_required
+          is_price_eligible: false
+
+        - observation_id: obs_5
+          price_eligibility_status: price_unavailable
+          is_price_eligible: false
+
+        - observation_id: obs_6
+          price_eligibility_status: unit_unresolved
+          is_price_eligible: false
+
+        - observation_id: obs_7
+          price_eligibility_status: invalid_standard_price
+          is_price_eligible: false
+
+        - observation_id: obs_8
+          price_eligibility_status: invalid_standard_price
+          is_price_eligible: false
+
+        - observation_id: obs_9
+          price_eligibility_status: invalid_standard_price
+          is_price_eligible: false
+
+        - observation_id: obs_10
+          price_eligibility_status: product_review_required
+          is_price_eligible: false
