@@ -1,0 +1,22 @@
+[Unit]
+Description=Wholesale Procurement Airflow
+Requires=docker.service
+Wants=network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/home/ec2-user/projects/wholesale-procurement-intelligence
+
+ExecStart=/usr/bin/docker compose --env-file .env.airflow up -d --no-deps --wait postgres selenium
+ExecStart=/usr/bin/docker compose --env-file .env.airflow up -d --no-deps --wait airflow-api-server airflow-dag-processor
+ExecStart=/usr/bin/docker compose --env-file .env.airflow up -d --no-deps --wait airflow-scheduler
+
+ExecStop=/usr/bin/docker compose --env-file .env.airflow stop --timeout 60
+
+TimeoutStartSec=300
+TimeoutStopSec=300
+
+[Install]
+WantedBy=multi-user.target
