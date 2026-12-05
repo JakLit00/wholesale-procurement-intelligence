@@ -1,0 +1,68 @@
+version: 2
+
+unit_tests:
+  - name: test_daily_price_aggregation
+    model: mart_daily_prices
+    given:
+      - input: ref('fct_price_observations')
+        rows:
+          - &base_observation
+            batch_id: batch_1
+            market_code: targpiast
+            publication_date: "2026-12-01"
+            publication_id: pub_1
+            canonical_product_code: apple
+            standard_unit: kg
+            standard_price_min_pln: 3
+            standard_price_midpoint_pln: 4
+            standard_price_max_pln: 5
+
+          - <<: *base_observation
+            standard_price_min_pln: 5
+            standard_price_midpoint_pln: 6
+            standard_price_max_pln: 7
+
+          - <<: *base_observation
+            publication_id: pub_2
+            standard_price_min_pln: 8
+            standard_price_midpoint_pln: 9
+            standard_price_max_pln: 10
+
+          - <<: *base_observation
+            standard_unit: piece
+            standard_price_min_pln: 1
+            standard_price_midpoint_pln: 2
+            standard_price_max_pln: 3
+
+          - <<: *base_observation
+            publication_date: "2026-12-02"
+            publication_id: pub_3
+            standard_price_min_pln: 6
+            standard_price_midpoint_pln: 7
+            standard_price_max_pln: 8
+
+    expect:
+      rows:
+        - publication_date: "2026-12-01"
+          standard_unit: kg
+          observation_count: 3
+          publication_count: 2
+          daily_min_price_pln: 3
+          daily_max_price_pln: 10
+          daily_avg_price_pln: 7
+
+        - publication_date: "2026-12-01"
+          standard_unit: piece
+          observation_count: 1
+          publication_count: 1
+          daily_min_price_pln: 1
+          daily_max_price_pln: 3
+          daily_avg_price_pln: 2
+
+        - publication_date: "2026-12-02"
+          standard_unit: kg
+          observation_count: 1
+          publication_count: 1
+          daily_min_price_pln: 6
+          daily_max_price_pln: 8
+          daily_avg_price_pln: 7
