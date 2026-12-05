@@ -1,0 +1,29 @@
+version: 2
+
+seeds:
+  - name: market_reference
+    columns:
+      - name: market_code
+        data_tests:
+          - unique
+          - not_null
+
+      - name: market_name
+        data_tests:
+          - not_null
+
+      - name: city
+        data_tests:
+          - not_null
+
+      - name: voivodeship
+        data_tests:
+          - not_null
+
+      - name: country_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - PL
