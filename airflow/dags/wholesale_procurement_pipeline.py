@@ -6,6 +6,7 @@ from typing import TypedDict
 from zoneinfo import ZoneInfo
 
 import pendulum
+from airflow.exceptions import AirflowSkipException
 from airflow.sdk import Param, dag, get_current_context, task
 
 logger = logging.getLogger(__name__)
@@ -30,7 +31,7 @@ class RunConfig(TypedDict):
     dag_id="wholesale_procurement_pipeline",
     description="Extract, validate, load and transform wholesale market price data.",
     start_date=pendulum.datetime(2026, 12, 1, tz="Europe/Warsaw"),
-    schedule="0 18 * * *",
+    schedule="0 18 * * 1-5",
     catchup=False,
     max_active_runs=1,
     max_active_tasks=4,
@@ -61,6 +62,19 @@ def wholesale_procurement_pipeline():
         context = get_current_context()
         params = context["params"]
 
+        now = datetime.now(ZoneInfo("Europe/Warsaw"))
+
+        if context["dag_run"].run_type == "scheduled":
+            scheduled_at = context["logical_date"].astimezone(
+                ZoneInfo("Europe/Warsaw")
+            )
+
+            # Ignore stale scheduled runs after an instance restart.
+            if scheduled_at.date() != now.date() or now.weekday() >= 5:
+                raise AirflowSkipException(
+                    "Scheduled run is outdated or outside weekdays."
+                )
+
         for market_code in MARKETS:
             directory = PROJECT_ROOT / "data" / "raw" / market_code
 
@@ -77,9 +91,7 @@ def wholesale_procurement_pipeline():
         config: RunConfig = {
             "offline": params["offline"],
             "lookback_days": params["lookback_days"],
-            "as_of_date": datetime.now(
-                ZoneInfo("Europe/Warsaw")
-            ).date().isoformat(),
+            "as_of_date": now.date().isoformat(),
         }
 
         logger.info("Run configuration: %s", config)
