@@ -1,0 +1,11 @@
+[Unit]
+Description=Schedule wholesale procurement shutdown checks
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 18:*:00 Europe/Warsaw
+AccuracySec=5s
+Persistent=false
+Unit=wholesale-procurement-shutdown.service
+
+[Install]
+WantedBy=timers.target
