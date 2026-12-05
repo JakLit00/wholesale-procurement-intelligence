@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: int_current_publications
+    columns:
+      - name: publication_version_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_publication_versions')
+                field: publication_version_id
+
+      - name: metadata_revision_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_metadata_revisions')
+                field: metadata_revision_id
+
+      - name: extraction_event_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_extraction_events')
+                field: extraction_event_id
+
+  - name: int_current_observations
+    columns:
+      - name: observation_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: publication_version_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_current_publications')
+                field: publication_version_id
+
+  - name: int_price_eligibility
+    columns:
+      - name: observation_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_price_eligible
+        data_tests:
+          - not_null
+
+      - name: price_eligibility_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - eligible
+                  - unmapped_product
+                  - product_review_required
+                  - price_unavailable
+                  - unit_unresolved
+                  - invalid_standard_price
