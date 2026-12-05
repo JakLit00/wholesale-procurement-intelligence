@@ -28,7 +28,7 @@ class RunConfig(TypedDict):
 
 @dag(
     dag_id="wholesale_procurement_pipeline",
-    description="Extract, validate and publish wholesale market price data.",
+    description="Extract, validate, load and transform wholesale market price data.",
     start_date=pendulum.datetime(2026, 12, 1, tz="Europe/Warsaw"),
     schedule="0 18 * * *",
     catchup=False,
@@ -259,6 +259,28 @@ def wholesale_procurement_pipeline():
         }
 
     @task(
+        multiple_outputs=False,
+        retries=1,
+        retry_delay=timedelta(minutes=1),
+        execution_timeout=timedelta(minutes=16),
+    )
+    def transform_with_dbt(
+        summary: dict[str, str | int | bool],
+    ) -> dict[str, str | int | bool]:
+        from wholesale_procurement.execution import (
+            transform_snowflake_data,
+        )
+
+        transformation = transform_snowflake_data(
+            project_directory=PROJECT_ROOT / "dbt",
+        )
+
+        return {
+            **summary,
+            **transformation,
+        }
+
+    @task(
         retries=0,
         execution_timeout=timedelta(minutes=1),
     )
@@ -302,7 +324,9 @@ def wholesale_procurement_pipeline():
 
     loading_summary = load_to_snowflake(publication_summary)
 
-    summarize_run(loading_summary)
+    transformation_summary = transform_with_dbt(loading_summary)
+
+    summarize_run(transformation_summary)
 
 
 wholesale_procurement_pipeline()

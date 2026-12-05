@@ -81,6 +81,7 @@ services:
       S3_BUCKET_NAME: "${S3_BUCKET_NAME:-}"
       SNOWFLAKE_ENABLED: "${SNOWFLAKE_ENABLED:-false}"
       SNOWFLAKE_ACCOUNT: "${SNOWFLAKE_ACCOUNT:-}"
+      DBT_ENABLED: "${DBT_ENABLED:-false}"
     volumes:
       - ./airflow/dags:/opt/airflow/dags:ro
       - ./airflow/logs:/opt/airflow/logs
