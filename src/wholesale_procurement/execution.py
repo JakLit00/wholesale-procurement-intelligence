@@ -28,6 +28,8 @@ from wholesale_procurement.versioning.pipeline import (
 )
 from wholesale_procurement.warehouse.config import load_snowflake_settings
 from wholesale_procurement.warehouse.connection import create_snowflake_connection
+from wholesale_procurement.warehouse.dbt_config import load_dbt_settings
+from wholesale_procurement.warehouse.dbt_runner import run_dbt_build
 from wholesale_procurement.warehouse.loader import load_batch
 from wholesale_procurement.warehouse.manifest import load_published_manifest
 
@@ -233,4 +235,37 @@ def load_batch_to_snowflake(
         "snowflake_enabled": True,
         "snowflake_batch_loaded": loaded,
         "snowflake_batch_skipped": not loaded,
+    }
+
+def transform_snowflake_data(
+    project_directory: Path,
+) -> dict[str, bool]:
+    """Build and validate analytical models in Snowflake."""
+    settings = load_dbt_settings()
+
+    if not settings.enabled:
+        logger.info("dbt transformation is disabled.")
+
+        return {
+            "dbt_enabled": False,
+            "dbt_build_completed": False,
+        }
+
+    snowflake_settings = load_snowflake_settings()
+
+    if not snowflake_settings.enabled:
+        raise ValueError(
+            "dbt transformation requires Snowflake loading to be enabled."
+        )
+
+    run_dbt_build(
+        project_directory=project_directory,
+        account=snowflake_settings.account,
+    )
+
+    logger.info("dbt transformation completed.")
+
+    return {
+        "dbt_enabled": True,
+        "dbt_build_completed": True,
     }
