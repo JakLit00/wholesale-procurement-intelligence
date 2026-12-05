@@ -1,0 +1,25 @@
+SELECT
+    batch_id,
+    observation_id,
+    market_code,
+    canonical_product_code,
+    publication_id,
+    publication_version_id,
+    publication_date,
+    publication_time,
+    country_code,
+    origin_status,
+    standard_unit,
+    price_kind,
+    price_basis,
+    price_basis_quantity,
+    quantity_in_standard_unit,
+    quoted_price_min_pln,
+    quoted_price_max_pln,
+    quoted_price_midpoint_pln,
+    standard_price_min_pln,
+    standard_price_max_pln,
+    standard_price_midpoint_pln,
+    conversion_status
+FROM {{ ref('int_price_eligibility') }}
+WHERE is_price_eligible = TRUE

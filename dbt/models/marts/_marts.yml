@@ -1,0 +1,175 @@
+version: 2
+
+models:
+  - name: dim_product
+    columns:
+      - name: canonical_product_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_market
+    columns:
+      - name: market_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: calendar_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_price_observations
+    columns:
+      - name: observation_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_price_eligibility')
+                field: observation_id
+
+      - name: canonical_product_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: canonical_product_code
+
+      - name: market_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_market')
+                field: market_code
+
+      - name: publication_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+
+      - name: standard_unit
+        data_tests:
+          - not_null
+
+      - name: standard_price_min_pln
+        data_tests:
+          - not_null
+
+      - name: standard_price_max_pln
+        data_tests:
+          - not_null
+
+      - name: standard_price_midpoint_pln
+        data_tests:
+          - not_null
+
+  - name: mart_daily_prices
+    columns:
+      - name: batch_id
+        data_tests:
+          - not_null
+
+      - name: canonical_product_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: canonical_product_code
+
+      - name: market_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_market')
+                field: market_code
+
+      - name: publication_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+
+      - name: standard_unit
+        data_tests:
+          - not_null
+
+      - name: observation_count
+        data_tests:
+          - not_null
+
+      - name: publication_count
+        data_tests:
+          - not_null
+
+      - name: daily_min_price_pln
+        data_tests:
+          - not_null
+
+      - name: daily_max_price_pln
+        data_tests:
+          - not_null
+
+      - name: daily_avg_price_pln
+        data_tests:
+          - not_null
+
+  - name: mart_data_quality
+    columns:
+      - name: batch_id
+        data_tests:
+          - not_null
+
+      - name: canonical_product_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: canonical_product_code
+
+      - name: market_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_market')
+                field: market_code
+
+      - name: publication_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+
+      - name: processing_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - accepted
+                  - quarantined
+
+      - name: is_price_eligible
+        data_tests:
+          - not_null
+
+      - name: observation_count
+        data_tests:
+          - not_null
