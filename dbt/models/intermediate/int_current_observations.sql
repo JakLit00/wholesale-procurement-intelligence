@@ -1,0 +1,47 @@
+SELECT
+    o.batch_id,
+    o.observation_id,
+    o.market_code,
+    o.publication_id,
+    o.publication_version_id,
+    p.metadata_revision_id,
+    p.publication_date,
+    p.publication_time,
+    p.source_url,
+    p.extracted_at AS latest_extracted_at,
+    o.extraction_event_id,
+    o.extracted_at AS observation_extracted_at,
+    o.canonical_product_code,
+    o.canonical_product_name_pl,
+    o.canonical_product_name_en,
+    o.product_category,
+    o.product_family,
+    o.product_variety,
+    o.product_name_raw,
+    o.mapping_status,
+    o.mapping_confidence,
+    o.requires_manual_review,
+    o.quoted_price_min_pln,
+    o.quoted_price_max_pln,
+    o.quoted_price_midpoint_pln,
+    o.price_kind,
+    o.price_status,
+    o.price_issue,
+    o.standard_unit,
+    o.quantity_in_standard_unit,
+    o.price_basis_quantity,
+    o.price_basis,
+    o.unit_mapping_status,
+    o.unit_mapping_reason,
+    o.standard_price_min_pln,
+    o.standard_price_max_pln,
+    o.standard_price_midpoint_pln,
+    o.conversion_status,
+    o.origin_status,
+    o.country_code
+FROM {{ ref('stg_observations') }} AS o
+INNER JOIN {{ ref('int_current_publications') }} AS p
+    ON o.batch_id = p.batch_id
+    AND o.market_code = p.market_code
+    AND o.publication_id = p.publication_id
+    AND o.publication_version_id = p.publication_version_id
