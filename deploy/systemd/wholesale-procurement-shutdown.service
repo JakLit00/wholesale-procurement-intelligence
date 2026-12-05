@@ -1,0 +1,9 @@
+[Unit]
+Description=Check wholesale procurement pipeline completion
+After=wholesale-procurement-airflow.service
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/lib/wholesale-procurement/stop_after_pipeline.sh
+TimeoutStartSec=420
