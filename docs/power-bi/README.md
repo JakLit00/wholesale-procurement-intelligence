@@ -10,7 +10,7 @@ Four pages connect price analysis with its supporting evidence: Market Overview,
 
 ## Data Source and Semantic Model
 
-The report connects to `WHOLESALE_PROCUREMENT.MARTS` in Snowflake through the dedicated `WHOLESALE_READER` role. Product mapping, price normalization, publication selection and eligibility are prepared upstream by Python and dbt; Power Query connects the reporting tables, and DAX supplies interactive calculations.
+The report connects to `WHOLESALE_PROCUREMENT.MARTS` in Snowflake through the dedicated `WHOLESALE_READER` role. Product mapping, price normalization, publication selection and eligibility are prepared upstream by Python and dbt, Power Query connects the reporting tables, and DAX supplies interactive calculations.
 
 | Tables | Reporting role |
 |---|---|
@@ -19,9 +19,9 @@ The report connects to `WHOLESALE_PROCUREMENT.MARTS` in Snowflake through the de
 | `MART_DAILY_PRICES` | Daily prices and observation/publication counts |
 | `MART_DATA_QUALITY` | Mapping, review, conversion and eligibility counts |
 
-The semantic model is a fact constellation: each of the three fact tables has an active many-to-one relationship with each of the three dimensions. Nine relationships propagate filters from dimensions to facts in one direction. Facts do not filter one another directly. `DIM_DATE` is the designated date table; measures are organized in the disconnected `_Measures` table.
+The semantic model is a fact constellation: each of the three fact tables has an active many-to-one relationship with each of the three dimensions. Nine relationships propagate filters from dimensions to facts in one direction. Facts do not filter one another directly. `DIM_DATE` is the designated date table, measures are organized in the disconnected `_Measures` table.
 
-The [analytical model diagram and metric definitions](../business-logic.md#analytical-data-model) describe the grains and calculations. Report averages weight eligible observations equally. Market benchmarks use the selected market population; the daily dbt model separately weights publications equally. Product and unit guards keep price comparisons meaningful.
+The [analytical model diagram and metric definitions](../business-logic.md#analytical-data-model) describe the grains and calculations. Report averages weight eligible observations equally. Market benchmarks use the selected market population, the daily dbt model separately weights publications equally. Product and unit guards keep price comparisons meaningful.
 
 ## Report Pages
 
@@ -33,7 +33,7 @@ The [analytical model diagram and metric definitions](../business-logic.md#analy
 
 **Key Metrics and Visualizations:** KPI cards summarize markets, products, price observations and eligibility. Category treemaps, a donut chart, bar charts and a coverage matrix show how observations and products are distributed across markets and categories. Measures: `Markets Covered`, `Products Tracked`, `Price Observations` and `Price Eligibility Rate`.
 
-**Interactions and Filtering:** use the page’s date and business filters to narrow coverage; selecting categories or markets updates the relevant context. A common recent period is useful for reviewing coverage across all four sources.
+**Interactions and Filtering:** use the page’s date and business filters to narrow coverage, selecting categories or markets updates the relevant context. A common recent period is useful for reviewing coverage across all four sources.
 
 ### 2. Market Comparison
 
@@ -43,7 +43,7 @@ The [analytical model diagram and metric definitions](../business-logic.md#analy
 
 **Key Metrics and Visualizations:** A price-comparison matrix, conditional formatting, bar charts and KPI cards show market averages, the selected-market benchmark, the cheapest market and the relative gap between the highest and lowest market averages. Measures: `Average Price PLN`, `Market Benchmark PLN`, `Price vs Benchmark %`, `Market Price Rank`, `Cheapest Market`, `Cheapest Market Price PLN` and `Relative Market Price Gap %`.
 
-**Interactions and Filtering:** filter the product, period and markets, keeping a single standard unit. Ranking responds to the selected markets. The relative gap requires at least two comparable markets; incomparable or insufficient selections return blank results.
+**Interactions and Filtering:** filter the product, period and markets, keeping a single standard unit. Ranking responds to the selected markets. The relative gap requires at least two comparable markets, incomparable or insufficient selections return blank results.
 
 The benchmark weights observations equally, so markets with more observations contribute more. The relative gap describes published price differences and excludes transport costs and transaction volumes.
 
@@ -55,7 +55,7 @@ The benchmark weights observations equally, so markets with more observations co
 
 **Key Metrics and Visualizations:** The main historical price chart uses a continuous date axis, retaining the actual spacing between publications. Price and period-change indicators provide the minimum, maximum, average and comparisons between adjacent seven-day and thirty-day windows. Measures: `Average Price PLN`, `Minimum Price PLN`, `Maximum Price PLN`, `Average Price 7D`, `Price Change 7D %`, `Average Price 30D`, `Price Change 30D %`, `Selected Price Unit` and `Price Chart Title`.
 
-**Interactions and Filtering:** select the product, market and date range and inspect the resulting price context. The longer Targpiast archive supports extended historical exploration; the reference date and window definitions are specified in Business Logic.
+**Interactions and Filtering:** select the product, market and date range and inspect the resulting price context. The longer Targpiast archive supports extended historical exploration, the reference date and window definitions are specified in Business Logic.
 
 ### 4. Data Quality
 
