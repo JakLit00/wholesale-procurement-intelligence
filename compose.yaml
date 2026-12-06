@@ -17,6 +17,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__API__SECRET_KEY: "${AIRFLOW_API_SECRET_KEY:?Required}"
     AIRFLOW__API_AUTH__JWT_SECRET: "${AIRFLOW_JWT_SECRET:?Required}"
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    AIRFLOW__SCHEDULER__CREATE_CRON_DATA_INTERVALS: "false"
     GX_ANALYTICS_ENABLED: "False"
     SELENIUM_REMOTE_URL: "http://selenium:4444"
   volumes:
