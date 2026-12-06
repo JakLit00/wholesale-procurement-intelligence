@@ -239,7 +239,7 @@ targpiast,\N,Papryka czerwona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
 targpiast,\N,Papryka zielona,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
 targpiast,\N,Papryka żółta,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
 targpiast,\N,Pestki dyni niełuskane,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
-targpiast,\N,Pestki dyni łuskane,\N,5 kg.,kg,5.0,1,per_kg,manual_override,Historical price is assumed to be quoted per kg. Source price basis remains unconfirmed.
+targpiast,\N,Pestki dyni łuskane,\N,5 kg.,kg,5.0,\N,unknown,conditional,Source price basis is unconfirmed for 5 kg packaging.
 targpiast,\N,Pestki dyni łuskane,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
 targpiast,\N,Pieczarki,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
 targpiast,\N,Pietruszka,\N,kg.,kg,1.0,1.0,quoted_quantity,mapped,\N
